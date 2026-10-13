@@ -64,7 +64,7 @@ const tripGuides = [
 const homeFaqs = [
   {
     question: 'ピアBandai の駐車場は無料ですか？',
-    answer: '敷地内に駐車場があり、最初の一定時間が無料で、買い物金額に応じた優待が適用される方式が案内されています。大型車にも対応し、週末や催事日は満車になりやすいため、到着は早めがおすすめです。料金や無料時間、精算方法は入庫時の表示で確認してください。詳しくは「アクセス・駐車場」のページをご覧ください。',
+    answer: 'ピアBandaiの駐車場は、入庫後90分が無料で、その後は1時間あたり200円の案内がされています。館内の店舗で1,000円のお買い上げごとに60分の無料時間が加算され、無料時間は最大4時間までとなる方式です。ナンバー読取式で駐車券は不要、出庫前に事前精算機でお支払いと優待手続きを行います。条件は変更されるため、現地の表示と公式サイトで最新をご確認ください。詳しくは「アクセス・駐車場」のページをご覧ください。',
   },
   {
     question: 'ピアBandai で海鮮丼はどこで食べられますか？',
@@ -100,8 +100,8 @@ const homeFaqSchema = {
 ---
 
 <BaseLayout
-  title={`${shortName}｜${city}・万代島の海鮮丼・鮮魚・食べ歩きガイド`}
-  description={`${fullName}（${shortName}）は、${stateProvince}${city}・万代島にある港の市場です。海鮮丼や鮮魚、食べ歩きの楽しみ方、場所と行き方、周辺の${nearbyLandmark1.name}や${nearbyLandmark2.name}、旅行のヒントをまとめました。`}
+  title="ピアBandai（ピア万代）観光ガイド｜海鮮・寿司・営業時間・駐車場"
+  description="新潟市万代島の「みなとのマルシェ ピアBandai（ピア万代）」を楽しむ旅行ガイド。海鮮丼や寿司のおすすめ、営業時間、駐車場料金、新潟駅からのアクセス、観光モデルコースを紹介します。"
   ogImageAlt={`${fullName}（${city}・${stateProvince}）の市場エリア`}
 >
   <section class="relative min-h-[760px] overflow-hidden bg-harbor text-white md:min-h-[820px]">
@@ -124,11 +124,11 @@ const homeFaqSchema = {
           <span class="stamp border-white text-white">新潟<br/>港町</span>
           <p class="text-[0.7rem] font-extrabold tracking-[0.26em] text-white/[.72]">MINATO MARCHE · BANDAIJIMA</p>
         </div>
-        <h1 class="mt-8 max-w-[850px] font-serif text-[clamp(3rem,8vw,7.2rem)] font-semibold leading-[1.08] tracking-[0.04em]">
-          新潟のうんめぇが、<br />港に集まる。
+        <h1 class="mt-8 max-w-[900px] font-serif text-[clamp(2.4rem,6.4vw,5.4rem)] font-semibold leading-[1.12] tracking-[0.03em]">
+          ピアBandai（ピア万代）<br class="hidden sm:block" /><span class="text-[clamp(1.4rem,3.4vw,2.6rem)] font-normal tracking-normal">新潟・万代島の海鮮市場ガイド</span>
         </h1>
-        <p class="mt-8 max-w-2xl text-[0.98rem] leading-9 text-white/[.82] md:text-lg">
-          日本海の魚、佐渡の寿司、新潟米と地酒。<br class="hidden sm:block" />ピアBandaiを迷わず楽しむための、旅人目線の食と港の手帖です。
+        <p class="mt-7 max-w-2xl text-[0.98rem] leading-9 text-white/[.82] md:text-lg">
+          新潟のうんめぇが、港に集まる。<br class="hidden sm:block" />日本海の魚、佐渡の寿司、新潟米と地酒を、迷わず楽しむための旅人目線の手帖です。
         </p>
         <p class="mt-5 max-w-2xl text-[0.82rem] leading-7 text-white/[.68]">
           {fullName}（{shortName}）／{stateProvince}{city}・万代島
@@ -154,6 +154,31 @@ const homeFaqSchema = {
   <section class="section-space pb-0 md:pb-0">
     <div class="site-shell">
       <GoogleRating />
+    </div>
+  </section>
+
+  <!-- 検索インテントに直接答える「ひと目でわかる」事実ブロック：正式名称・住所・時間・駐車場・アクセス・食をまとめて提示 -->
+  <section class="section-space">
+    <div class="site-shell">
+      <div class="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+        <div>
+          <p class="eyebrow">ABOUT PIER BANDAI</p>
+          <h2 class="section-title mt-4">{fullName}（{shortName}）とは</h2>
+          <p class="body-copy mt-6">新潟市中央区・万代島にある「港の市場」です。海鮮丼や寿司、新潟米、地酒、農産物が同じ敷地に集まり、買い物と食事を一度に楽しめます。公式名称は「みなとのマルシェ ピアBandai」、通称「ピアBandai（ピア万代）」で親しまれています。</p>
+        </div>
+        <dl class="grid gap-0 border border-line bg-white/[.62] text-sm sm:grid-cols-2">
+          <div class="border-b border-line p-5 sm:border-r"><dt class="text-[0.62rem] font-extrabold tracking-[0.12em] text-vermilion">住所</dt><dd class="mt-2 text-ink-soft">{attraction.addressLabel}</dd></div>
+          <div class="border-b border-line p-5"><dt class="text-[0.62rem] font-extrabold tracking-[0.12em] text-vermilion">電話</dt><dd class="mt-2 text-ink-soft">{attraction.telephoneLabel}</dd></div>
+          <div class="border-b border-line p-5 sm:border-r sm:border-b-0"><dt class="text-[0.62rem] font-extrabold tracking-[0.12em] text-vermilion">営業時間</dt><dd class="mt-2 text-ink-soft">店舗ごとに異なる（飲食は概ね10時〜21時の目安）</dd></div>
+          <div class="p-5"><dt class="text-[0.62rem] font-extrabold tracking-[0.12em] text-vermilion">駐車場</dt><dd class="mt-2 text-ink-soft">入庫後90分無料・¥200/時間（買い物で延長）</dd></div>
+        </dl>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/access/" class="button-primary">駐車場・アクセスを見る <Icon name="arrow" size={16} /></a>
+        <a href="/hours/" class="button-quiet">営業時間を見る <Icon name="arrow" size={16} /></a>
+        <a href="/gourmet/" class="button-quiet">グルメを見る <Icon name="arrow" size={16} /></a>
+        <a href={attraction.mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow" class="button-quiet">地図で場所を確認 <Icon name="arrow" size={16} /></a>
+      </div>
     </div>
   </section>
 

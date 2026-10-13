@@ -75,10 +75,10 @@ export const attraction = {
    */
   rating: {
     value: 4.0,
-    count: 7059,
+    count: 7103,
     sourceLabel: 'Google マップ（Google Maps）',
     sourceName: 'Google マップ',
-    syncedAt: '2026年9月',
+    syncedAt: '2026年10月',
     sourceUrl: 'https://maps.app.goo.gl/1iQ1ESvPGUQ6QUt59',
   },
 } as const;
