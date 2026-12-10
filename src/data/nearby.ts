@@ -16,6 +16,11 @@ export interface NearbyPlace {
   image: string;
   imageAlt: string;
   photoSource: string;
+  observation: string;
+  visit: string;
+  extraFaq: [string, string];
+  management?: string;
+  extraPhoto?: { image: string; alt: string; source: string };
   sources: string[];
 }
 
@@ -48,7 +53,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.hrr.mlit.go.jp/niikoku/bandaibridge/kanri.html",
       "https://www.nvcb.or.jp/spot/detail_1124.html"
-    ]
+    ],
+    observation: "橋のたもとから石張りの色とアーチの間隔を見てから、歩道へ上がります。橋上では川幅が、対岸に着くと橋と街の高さの違いがよく分かります。",
+    visit: "日が落ちる前に渡り始め、帰りに万代テラスへ寄ると、同じ橋を横から見直せます。",
+    extraFaq: ["橋の上と川岸はどちらから見る？","全体像は川岸から先に見ると分かりやすく、欄干や石張りは橋上から確かめられます。"],
+    management: "萬代橋の道路管理と点検・補修は、国土交通省北陸地方整備局の新潟国道事務所が担当しています。",
   },
   {
     slug: "toki-messe-observatory",
@@ -78,7 +87,12 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.hotelnikkoniigata.jp/observatory/guide.php",
       "https://www.pref.niigata.lg.jp/site/kowanshinko/1314824466716.html"
-    ]
+    ],
+    observation: "地上では見通しにくい信濃川の曲がり方が、31階ではいくつもの橋を目印に読み取れます。川側を見たあと港側の窓へ移ると、河口が日本海に開く形が分かります。",
+    visit: "雨や低い雲の日は、遠くの山並みより万代島の岸壁や信濃川の橋を探すと楽しめます。",
+    extraFaq: ["会議場と展望室は入口が同じ？","現地では「万代島ビル」と「展望室」の表示を追い、展望室行きのエレベーターを利用します。"],
+    management: "Befcoばかうけ展望室は、ホテル朱鷺メッセ株式会社が新潟県の指定管理者として運営しています。",
+    extraPhoto: {"image":"/images/toki-messe.webp","alt":"展望室が入る万代島ビルと朱鷺メッセの外観","source":"https://commons.wikimedia.org/wiki/File:Toki-Messe-01.jpg"},
   },
   {
     slug: "minatopia",
@@ -109,7 +123,11 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://www.nchm.jp/",
       "https://www.nchm.jp/?page_id=246",
       "https://www.nchm.jp/?page_id=258"
-    ]
+    ],
+    observation: "本館正面の左右対称の構成、旧税関庁舎の白い外壁、旧銀行の重厚な入口を見比べると、港の行政と商いがどんな建物に収まっていたか想像しやすくなります。",
+    visit: "本館の改修中は川沿いの外観を主に巡り、別棟は当日開いている建物から見学します。",
+    extraFaq: ["万代島から来るならどの橋を渡る？","柳都大橋で新潟島側へ渡り、柳島町の博物館へ向かいます。"],
+    management: "公益財団法人新潟市芸術文化振興財団が指定管理者として運営しています。",
   },
   {
     slug: "ozawa-residence",
@@ -139,7 +157,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nchm.jp/ozawake/?page_id=35",
       "https://www.nchm.jp/ozawake/?page_id=39"
-    ]
+    ],
+    observation: "通りに向いた商いの空間から奥の座敷、さらに土蔵へ視線を移すと、来客を迎える場所と家財を保つ場所が一つの敷地に収まる町家の構成が見えてきます。",
+    visit: "入口で見学できる範囲を聞き、奥の部屋まで公開されている日は、通りから奥への光の変化にも注目します。",
+    extraFaq: ["外からでも町家の特徴は見える？","正面から、通りに開いた間口と軒の低い水平線を確認できます。"],
+    management: "公益財団法人新潟市芸術文化振興財団が指定管理者として運営しています。",
   },
   {
     slug: "nuttari-terrace",
@@ -170,7 +192,10 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://nuttari.jp/access/",
       "https://nuttari.jp/about/",
       "https://www.nvcb.or.jp/spot/detail_1069.html"
-    ]
+    ],
+    observation: "長屋の軒は連続していますが、扉や看板のつくりは店ごとに異なります。市場の細い区画を受け継いだ通りを端から眺めてから、気になる店へ戻ると変化が見つけやすくなります。",
+    visit: "朝市を目当てにする日と、工房を予約して訪ねる日は分けて計画すると、店の営業時間に合わせやすくなります。",
+    extraFaq: ["店が閉まっている間も長屋を見られる？","通りから軒や間口を見比べられます。入店やワークショップは個別の営業案内に合わせます。"],
   },
   {
     slug: "imayotsukasa-brewery",
@@ -200,7 +225,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://imayotsukasa.co.jp/access/",
       "https://imayotsukasa.co.jp/company/"
-    ]
+    ],
+    observation: "売店の瓶を先に眺め、見学を終えてから同じ棚へ戻ると、製法や味わいの案内が工程と結び付きます。街中の酒蔵なので、沼垂の店舗や味噌蔵とも歩いてつなげやすい立地です。",
+    visit: "見学の受付時間を軸に組み、試飲を予定する日は新潟駅から徒歩かバスを選びます。",
+    extraFaq: ["買い物だけでも立ち寄れる？","売店の営業案内を見て訪ねられます。蔵見学を希望する場合は別に開始時間と予約方法を確認します。"],
   },
   {
     slug: "minemura-miso",
@@ -230,7 +258,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1109.html",
       "https://www.pref.niigata.lg.jp/kyouryokuten/nck14.html"
-    ]
+    ],
+    observation: "二つの土蔵は築かれた時期が違います。店先を回るときは、外壁や開口部を比べてから直売店に入ると、改修後にも残る建物の違いが分かります。",
+    visit: "見学が取れない日でも、店先と直売店を中心に短く立ち寄り、沼垂の街歩きに続けられます。",
+    extraFaq: ["今代司酒造と同じ施設？","別の蔵です。味噌の直売所は明石の峰村醸造、酒蔵見学は鏡が岡の今代司酒造を地図で指定します。"],
   },
   {
     slug: "saito-villa",
@@ -261,7 +292,11 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://saitouke.jp/shisetsu/fee/",
       "https://www.city.niigata.lg.jp/chuo/torikumi/shitei/ichiran/c_chiiki/saitou-tei.html",
       "https://niigata-kankou.or.jp/spot/detail_10838.html"
-    ]
+    ],
+    observation: "庭を先に一周するより、まず低い位置の座敷から斜面を見上げてみます。柱と開口部が景色を区切るため、同じ植栽も座る場所や部屋を変えると見え方が変わります。",
+    visit: "西大畑では旧齋藤家別邸と北方文化博物館新潟分館の開館日を別々に確認し、庭が主目的なら別邸に時間を取ります。",
+    extraFaq: ["庭の高低差はどこから分かる？","座敷で手前の庭と斜面の上の木々を一緒に見ると、砂丘を生かした敷地の奥行きが分かります。"],
+    management: "旧齋藤家別邸運営グループが指定管理者として運営しています。",
   },
   {
     slug: "northern-culture-museum-annex",
@@ -291,7 +326,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1294.html",
       "https://niigata-kankou.or.jp/spot/detail_5608.html"
-    ]
+    ],
+    observation: "座敷の奥から縁側の方向を見て、庭木が室内の視界にどう収まるか観察します。旧齋藤家別邸の斜面の庭を見たあとなら、こちらの座敷と庭の近さが際立ちます。",
+    visit: "美術館や別邸も回る日は、閉館時刻の早い施設を先にして南浜通へ歩きます。",
+    extraFaq: ["古町のどちら側にある？","分館は中央区南浜通です。観光バスの停留所名にも「分館」が入ります。"],
   },
   {
     slug: "sakyukan",
@@ -321,7 +359,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.sakyukan.jp/",
       "https://www.4894.call.city.niigata.jp/Faq/B0149204"
-    ]
+    ],
+    observation: "玄関から洋間、和室、蔵へと材料や光の入り方が変わります。展示を見たあとに廊下を戻ると、役宅としての部屋のつながりにも目を向けられます。",
+    visit: "公演を目当てにする日は開場時刻を基準にし、建物の見学は前後の公開時間に分けて考えます。",
+    extraFaq: ["短時間ならどこに注目する？","公開範囲内で、洋間と和室の開口部を見比べると、一つの役宅に異なる部屋のつくりが共存することが分かります。"],
+    management: "新潟絵屋・新潟ビルサービス特定共同企業体が指定管理者として運営しています。",
   },
   {
     slug: "niigata-city-art-museum",
@@ -351,7 +393,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.ncam.jp/usage-2/",
       "https://niigata-kankou.or.jp/spot/detail_12554.html"
-    ]
+    ],
+    observation: "前川國男の建築を見たいなら、入口に着く前に西大畑公園側から一度立ち止まります。地面に沿うような低い輪郭が、住宅地と公園の間でどう見えるか確かめてから館内へ入ります。",
+    visit: "作品鑑賞が目的なら、企画展とコレクション展の会期を先に比べます。",
+    extraFaq: ["展示替えの時期は何を確認する？","館のカレンダーで、企画展とコレクション展それぞれの公開日を確認します。"],
   },
   {
     slug: "hakusan-park",
@@ -381,7 +426,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/leisure/hakusan.html",
       "https://niigata-kankou.or.jp/spot/detail_16002.html"
-    ]
+    ],
+    observation: "池の縁を回り、築山と水面の見え方が変わる曲がり角を探します。回廊へ上がると、庭の低い視線から信濃川へ開く高い視線へ切り替わります。",
+    visit: "公園・神社・会館を続けて回る日は、池を起点にして川側へ抜けると引き返す距離を減らせます。",
+    extraFaq: ["川辺まで歩ける？","りゅーとぴあ側の回廊を目印に川側へ進み、途中の案内で下り口を選びます。"],
   },
   {
     slug: "hakusan-shrine",
@@ -411,7 +459,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.niigatahakusanjinja.or.jp/access/location.html",
       "https://www.niigatahakusanjinja.or.jp/access/public.html"
-    ]
+    ],
+    observation: "古町通の軸をたどって鳥居へ入り、参道から拝殿までの見通しを確かめます。参拝を済ませて公園側へ出ると、境内の正面性と池を回る庭の歩き方の違いが分かります。",
+    visit: "授与所を利用する日は受付時刻を先に見て、白山公園の散策はその前後に組みます。",
+    extraFaq: ["参拝と庭園散策の順番は？","古町から来るなら参道を通って先に参拝し、そのあと隣の白山公園へ移れます。"],
   },
   {
     slug: "ryutopia",
@@ -441,7 +492,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.ryutopia.or.jp/information/calendar/",
       "https://www.ryutopia.or.jp/traffic/access/"
-    ]
+    ],
+    observation: "外からは空中回廊と会館が接する高さを、館内では行き先ごとに分かれるホールの動線を見ます。能楽堂や劇場の内部を見たい場合は、それぞれの公演や公開企画に合わせます。",
+    visit: "開演前の散歩は白山公園側で折り返せる範囲にし、入場する入口と座席案内を先に押さえます。",
+    extraFaq: ["能楽堂は公演のない時間でも入れる？","客席や舞台の公開は催しによります。見学を目的にするなら館の案内で対象日を確認します。"],
   },
   {
     slug: "enkikan",
@@ -471,7 +525,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/bunka/enkikan.html",
       "https://www.city.niigata.lg.jp/chuo/torikumi/shitei/ichiran/c_kensetsu/enkikan.html"
-    ]
+    ],
+    observation: "奥座敷の長い水平材を見上げたあと、庭と池がどの高さから見えるか座敷側で確認します。公園の散策だけでは見えない、室内から外へ向けた眺めが見どころです。",
+    visit: "白山公園の池を回る途中に寄り、貸室使用中は公開された部屋と庭側の外観を見ます。",
+    extraFaq: ["池側の眺めは外からも楽しめる？","公園の園路から建物と蓮池の位置を見比べられます。座敷からの眺めは、その部屋の公開時に楽しめます。"],
+    management: "株式会社新潟ビルサービスが指定管理者として運営しています。",
   },
   {
     slug: "manga-house",
@@ -500,7 +558,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     photoSource: "https://lumiarch.ntt-east.co.jp/articles/202506_animation/",
     sources: [
       "https://house.nmam.jp/guide/"
-    ]
+    ],
+    observation: "古町通ではアーケードの店先から展示施設の入口へ自然につながります。展示の作家名を手掛かりに、閲覧コーナーで作品を探すと、街歩きの途中でも見る目的が一つに絞れます。",
+    visit: "体験の受付に間に合うよう先に入館し、待ち時間があれば古町通を短く歩きます。",
+    extraFaq: ["古町散策の途中に短く寄れる？","入館は無料です。展示や閲覧を先に楽しみ、体験は開始時刻と空き枠が合うときに加えられます。"],
+    management: "にいがたアニメ・マンガプロジェクト共同体が指定管理者として運営しています。",
   },
   {
     slug: "manga-anime-museum",
@@ -530,7 +592,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://museum.nmam.jp/guide/",
       "https://www.nvcb.or.jp/spot/detail_1154.html"
-    ]
+    ],
+    observation: "原画や制作工程の説明を順に見ると、完成した作品だけでは分かりにくい作業の積み重ねが見えてきます。声優体験に進む場合は、先に展示で映像と音の関係を追っておくと楽しめます。",
+    visit: "企画展目的ならチケット条件を先に確認し、常設展示を見られる時間も別に残します。",
+    extraFaq: ["駅から来て建物内のどこへ行く？","万代シテイBP2の1階に入ります。古町にあるマンガの家とは所在地が異なります。"],
+    management: "にいがたアニメ・マンガプロジェクト共同体が指定管理者として運営しています。",
   },
   {
     slug: "ninjo-yokocho",
@@ -560,7 +626,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.ninjo-yokocho.com/?page_id=37",
       "https://niigata-kankou.or.jp/location/site/44104"
-    ]
+    ],
+    observation: "通りの端から見たときは、小さな間口の繰り返しと店頭に出た品物に注目します。途中の白龍大権現を境に振り返ると、買い物の通路と地域の信仰が近い距離で続いていることが分かります。",
+    visit: "目的の食材がある日はその店を先に訪ね、昼食や古町への散歩はあとに回します。",
+    extraFaq: ["通り全体に共通の営業時間はある？","営業時間は店舗ごとです。昼食と買い物の両方が目的なら、行きたい店をそれぞれ確認します。"],
   },
   {
     slug: "kamifurumachi",
@@ -590,7 +659,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://kamifuru.official.ec/p/00002",
       "https://www.nvcb.or.jp/course/detail_21.html"
-    ]
+    ],
+    observation: "アーケードの下では、同じ通りでも軒の高さや店先の使い方が違います。白山側から北へ進みながら、通りに面した店舗と路地に入った店を見比べるのが楽しみです。",
+    visit: "白山から古町へ抜ける際は、気になる脇道を一つ選び、元の古町通に戻って進むと迷いにくくなります。",
+    extraFaq: ["白山公園の帰りに回れる？","公園から白山神社側へ出て古町通のアーケードへ入れます。"],
   },
   {
     slug: "mediaship-sora",
@@ -620,7 +692,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://niigata-mediaship.jp/access",
       "https://www.nvcb.or.jp/feature/yakei"
-    ]
+    ],
+    observation: "20階では萬代橋を基準に、古町側と万代島側を順に見分けます。地上に戻って橋を渡れば、窓から見た高い視点と、欄干越しの低い視点を続けて楽しめます。",
+    visit: "地上で待ち合わせる場合は建物名と階を伝え、展望フロアの入場口と間違えないようにします。",
+    extraFaq: ["日が暮れたら何を目印にする？","川を横切る照明の列から萬代橋を探すと、その先の中心街と港の位置をつかめます。"],
   },
   {
     slug: "marinepia-nihonkai",
@@ -629,7 +704,7 @@ export const nearbyPlaces: NearbyPlace[] = [
     address: "新潟県新潟市中央区西船見町5932-445",
     tagline: "日本海の魚を見上げ、信濃川の生きものも知る",
     about: "日本海大水槽を下から見られるトンネルがある市立水族館。新潟周辺の海と淡水の展示を合わせて見ると、水辺の旅に奥行きが出ます。",
-    operator: "新潟市（設置）",
+    operator: "公益財団法人新潟市海洋河川文化財団（新潟市の指定管理者）",
     hours: "入館時刻・休館日は水族館の営業案内へ",
     fee: "入館有料。年齢区分・割引は公式案内へ",
     access: "新潟市観光循環バスまたは路線バスで水族館方面へ。停留所と時刻は水族館の交通案内へ。",
@@ -649,8 +724,13 @@ export const nearbyPlaces: NearbyPlace[] = [
     photoSource: "https://tjniigata.jp/outing/202505_marinepia/",
     sources: [
       "https://www.marinepia.or.jp/access/",
-      "https://www.nvcb.or.jp/spot/detail_1201.html"
-    ]
+      "https://www.nvcb.or.jp/spot/detail_1201.html",
+      "https://www.marinepia.or.jp/media-download/1008/4e8922a5215e41f9/PDF/#page=5"
+    ],
+    observation: "日本海大水槽は正面から魚群を見たあとトンネルに入ると、泳ぐ高さと向きが違って見えます。淡水の展示へ移るときは、信濃川を見てきた旅の記憶を手掛かりに生きものを探せます。",
+    visit: "ショーを優先する日は上演時刻を先に確認し、混みやすいトンネルはその前後に回します。",
+    extraFaq: ["大水槽を見る順番は？","まず正面の窓から全体を眺め、次にトンネル側で頭上を通る魚を見上げると違いが分かります。"],
+    management: "新潟市が設置し、公益財団法人新潟市海洋河川文化財団が指定管理者として水族館を運営しています。",
   },
   {
     slug: "hiyoriyama-beach",
@@ -680,7 +760,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1275.html",
       "https://www.nvcb.or.jp/feature/23056"
-    ]
+    ],
+    observation: "砂浜では港側から来た道を振り返り、街と海が近いことを確かめてから水平線へ視線を移します。建物のない海側の広がりが、古町や信濃川沿いと違う見どころです。",
+    visit: "遊泳を目的にしない日は風を受けにくい場所で海を眺め、バスの帰り便に合わせて引き返します。",
+    extraFaq: ["港の展望台と同じ散策先？","日和山浜は西船見町の砂浜です。塔の展望室を訪ねる場合は入船みなとタワーを別に指定します。"],
   },
   {
     slug: "irifune-minato-tower",
@@ -711,7 +794,10 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://www.pref.niigata.lg.jp/site/niigata-kouwan/tower20260330.html",
       "https://www.pref.niigata.lg.jp/sec/niigata_kouwan/1356843537987.html",
       "https://www.pref.niigata.lg.jp/site/niigata-kouwan/r7rinjiheikan.html"
-    ]
+    ],
+    observation: "換気塔としての役割を知ってから外壁の菱形を見上げると、港の設備が展望施設を兼ねていることが伝わります。上階では川が海へ出る向きと、対岸の低い港湾施設を探します。",
+    visit: "入船側はまち側入口へ回り、海側駐車場や階段の規制がある日は県が示す経路を使います。",
+    extraFaq: ["塔の外観だけでも見る価値はある？","地上から菱形の外壁を見上げられます。展望室が閉じている日は公開された範囲から外観を楽しみます。"],
   },
   {
     slug: "sekiyahama-beach",
@@ -741,7 +827,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1276.html",
       "https://seapoint.info/"
-    ]
+    ],
+    observation: "砂浜から分水路側を見ると、まっすぐな水路の方向と日本海に面した浜の広がりを見比べられます。遊泳シーズンは浜茶屋の並びがもう一つの目印になります。",
+    visit: "浜茶屋が目当てなら店の入口に近い浜の区画を先に調べ、バス停までの戻り方も決めておきます。",
+    extraFaq: ["海水浴をしない日も立ち寄れる？","陸側から海岸を眺められます。遊泳区域への立ち入りは当日の案内に従います。"],
   },
   {
     slug: "minato-inari",
@@ -771,7 +860,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1135.html",
       "https://niigata-kankou.or.jp/spot/detail_14468.html"
-    ]
+    ],
+    observation: "参拝後に高麗犬の由来を読むと、港で船を待つ人々と願掛けの習わしが結び付きます。境内の奥へ急ぐ前に、鳥居から拝殿へ向かう参拝の流れをたどります。",
+    visit: "みなとぴあと旧小澤家住宅も回る日は、稲荷町への移動を屋外散策としてまとめると行程に入れやすくなります。",
+    extraFaq: ["高麗犬には触れられる？","願掛けの可否や方法は掲示などを含め、現地で示されている神社の案内に従います。"],
   },
   {
     slug: "tenjuen",
@@ -801,7 +893,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://tenjyuen.com/",
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/leisure/tenjuen.html"
-    ]
+    ],
+    observation: "中国庭園では池越しの建物を先に見て、日本庭園では池の近くを歩いて石や植栽が順に現れる様子を比べます。水を挟んで立ち止まる場所と歩き続ける場所の違いが見どころです。",
+    visit: "写真が目的なら二つの庭を急いで一周するより、池の岸から正面とは違う角度も探します。",
+    extraFaq: ["庭園を一つだけ選ぶなら？","建築と池を大きく写したい日は中国庭園、園路を歩きながら細部を見たい日は日本庭園から入ると選びやすくなります。"],
+    management: "新潟市開発公社・天苑共同事業体が指定管理者として運営しています。",
   },
   {
     slug: "natural-science-museum",
@@ -810,7 +906,7 @@ export const nearbyPlaces: NearbyPlace[] = [
     address: "新潟県新潟市中央区女池南3-1-1",
     tagline: "女池で、科学展示とプラネタリウムを組み合わせる",
     about: "体験型の科学展示を巡る県立施設。プラネタリウムもあるので、展示を見て回る時間と座って観覧する時間を組み合わせられます。",
-    operator: "新潟県（設置・所管）",
+    operator: "サイエンス・フューチャーグループ（2027年3月末までの新潟県の指定管理者）",
     hours: "火曜休館が基本。開館・投映時刻は公式案内へ",
     fee: "入館有料。プラネタリウムは別料金",
     access: "女池南の科学館入口へ。バスは公式アクセスで当日の便と停留所を確認します。",
@@ -830,8 +926,13 @@ export const nearbyPlaces: NearbyPlace[] = [
     photoSource: "https://www.nvcb.or.jp/spot/detail_1284.html",
     sources: [
       "https://www.sciencemuseum.jp/guide/",
-      "https://sciencemuseum.jp/guide/"
-    ]
+      "https://sciencemuseum.jp/guide/",
+      "https://www.pref.niigata.lg.jp/sec/bunka/191227kagakukan-shiteikanrisitei.html"
+    ],
+    observation: "触って確かめる展示では、説明を読む前に予想を立ててから装置を動かすと、子どもと仕組みを話しやすくなります。暗い投映室に入るプラネタリウムとは別の楽しみ方です。",
+    visit: "待ち時間は自由に回れる展示に充て、投映前は移動に余裕を持って集合します。",
+    extraFaq: ["女池の散策とどちらを先にする？","観覧する投映回が決まっていれば科学館を先にし、その前後に湖畔の散策を組めます。"],
+    management: "新潟県が設置し、2027年3月末までサイエンス・フューチャーグループが指定管理者として運営しています。",
   },
   {
     slug: "ikutopia-shokuka",
@@ -840,7 +941,7 @@ export const nearbyPlaces: NearbyPlace[] = [
     address: "新潟県新潟市中央区清五郎401",
     tagline: "食と花の体験を、子どものペースで選ぶ",
     about: "新潟の食と花をテーマに、園内の展示、庭、参加型プログラムを回れる複合施設。到着したら、その日に参加できる体験を起点にすると動きやすくなります。",
-    operator: "新潟市（施設設置。受付・営業は各施設）",
+    operator: "いくとぴあ食花運営グループ（食と花の交流センター・食育花育センターの指定管理者）",
     hours: "休業日と開館時間は園内施設ごと",
     fee: "無料区画と有料の庭園・体験あり",
     access: "清五郎401へ。車の入口と駐車時間条件は施設公式のアクセスを参照。",
@@ -860,8 +961,13 @@ export const nearbyPlaces: NearbyPlace[] = [
     photoSource: "https://www.andkomachi.com/spot/outing/128763",
     sources: [
       "https://www.ikutopia.com/access/",
-      "https://www.ikutopia.art/access/"
-    ]
+      "https://www.ikutopia.art/access/",
+      "https://www.city.niigata.lg.jp/shisei/seisaku/PPP/shiteikanri/sitei4/n_siteijyoukyou03.html"
+    ],
+    observation: "食の体験、花の展示、庭園はそれぞれ違う入口や見学動線を持ちます。広い敷地を入口から順番に回る前に、地図で目的の体験と季節の花の位置を結んでおくと歩く距離を抑えられます。",
+    visit: "花壇と体験の両方を見る日は、開始時刻が決まったプログラムを先に予約してから庭を回ります。",
+    extraFaq: ["雨の日に屋外の庭は後回しにできる？","開いている展示・体験施設を先に選べます。各施設の開館予定と体験受付を個別に確認してください。"],
+    management: "新潟市が設置した施設です。食と花の交流センターと食育・花育センターは、いくとぴあ食花運営グループが指定管理者として担当しています。受付や営業の案内は利用する施設ごとに確認します。",
   },
   {
     slug: "toyanogata-meike",
@@ -870,7 +976,7 @@ export const nearbyPlaces: NearbyPlace[] = [
     address: "新潟県新潟市中央区女池南3-1-3",
     tagline: "女池の遊歩道から、鳥屋野潟と対岸を眺める",
     about: "県立鳥屋野潟公園の女池地区。湖畔の散策路と展望場所から、鳥屋野潟の水面、対岸のスタジアム、季節の木々を見渡せます。",
-    operator: "新潟県（県立公園の所管）",
+    operator: "株式会社アール・ケー・イー（女池・鐘木地区の指定管理者）",
     hours: "公園の利用時間・駐車場開放は公式アクセスへ",
     fee: "散策無料",
     access: "県立図書館・自然科学館のある女池側へ。地図では「女池地区」で検索します。",
@@ -890,8 +996,13 @@ export const nearbyPlaces: NearbyPlace[] = [
     photoSource: "https://www.enjoytokyo.jp/event/2038175/",
     sources: [
       "https://www.toyanogata-park.com/access/",
-      "https://niigata-kankou.or.jp/spot/detail_11992.html"
-    ]
+      "https://niigata-kankou.or.jp/spot/detail_11992.html",
+      "https://www.pref.niigata.lg.jp/site/toshiseibi/2025shiteikanri.html"
+    ],
+    observation: "女池側の園路では、水辺に近い場所と木立に入る場所で、風や眺めが変わります。開けた区間では対岸のスタジアムが方角の目印になるので、展望場所を折り返し地点にできます。",
+    visit: "季節の木々を撮る場合でも、帰りの交通を考えて女池側の入口へ戻る周回を選ぶと組み立てやすくなります。",
+    extraFaq: ["対岸まで歩かなくても景色を楽しめる？","女池地区の展望場所から水面越しに対岸を見渡せます。対岸の施設を訪ねる場合は別に経路を確認します。"],
+    management: "新潟県の都市公園で、女池地区と鐘木地区は株式会社アール・ケー・イーが指定管理者として維持管理・運営を担当しています。",
   },
   {
     slug: "aizu-yaichi-museum",
@@ -922,7 +1033,11 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://aizuyaichi.or.jp/info/hour/",
       "https://aizuyaichi.or.jp/info/fees/",
       "https://www.city.niigata.lg.jp/shisei/seisaku/PPP/shiteikanri/kakubu_kakuku/bunka_sport/shisetsu/bunkaseisaku/aidu.html"
-    ]
+    ],
+    observation: "短歌の意味を読んでから同じ作品の文字の大きさや配置を見ると、言葉と書の両方から展示を楽しめます。作品を急いで一巡するより、気になる一首を選んで読み返すと印象に残ります。",
+    visit: "展望フロアも訪ねる日は、閉館や展示替えの影響を受けやすい記念館を先に訪ねます。",
+    extraFaq: ["メディアシップの何階へ行く？","記念館は5階です。展望目的の20階とは受付も異なります。"],
+    management: "公益財団法人會津八一記念館が指定管理者として運営しています。",
   },
   {
     slug: "kambara-shrine",
@@ -952,7 +1067,10 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://kanbarajinja.jp/",
       "https://www.nvcb.or.jp/spot/detail_1132.html"
-    ]
+    ],
+    observation: "鳥居から拝殿までの距離を歩いて、沼垂の住宅地のなかで境内がどこにあるか確かめます。祭りを扱う案内に触れると、普段の参道と露店が並ぶ日の使われ方の違いが想像できます。",
+    visit: "普段の参拝なら先に神社へ寄り、そのあと沼垂の商店街や醸造所へ向かうと見学時刻を組みやすくなります。",
+    extraFaq: ["直売店と一緒に回るときは？","長嶺町で参拝したあと、沼垂方向へ歩けます。蔵の見学時刻だけは先に決めておきます。"],
   },
   {
     slug: "ookama-plaza",
@@ -983,7 +1101,11 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://www.niigata-ookama.com/guide",
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/bunka/bandaijima_hiroba.html",
       "https://www.city.niigata.lg.jp/shisei/seisaku/PPP/shiteikanri/sitei4/n_siteijyoukyou03.html"
-    ]
+    ],
+    observation: "屋外から屋根の曲線を見たあと、一般開放されていればその下へ入ります。柱がつくる空間の広さを確かめると、魚を扱った仕事場の建物が、催しや休憩に使われる広場へ変わったことが伝わります。",
+    visit: "市場から歩くなら大かまを雨や風を避ける立ち寄り先として考え、屋内の貸切時は朱鷺メッセ側へ続けます。",
+    extraFaq: ["屋外広場からも建物の特徴が分かる？","広場側へ離れると、間口いっぱいに伸びる大屋根の輪郭が見えます。"],
+    management: "新潟市が設置した万代島多目的広場は、万代島多目的広場にぎわい創出委員会が指定管理者として運営しています。",
   },
   {
     slug: "bandai-terrace",
@@ -1013,7 +1135,12 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.bandaiterrace-hajimarihiroba.com/",
       "https://www.pref.niigata.lg.jp/site/kowanshinko/bandaiterrace-r8renewal.html"
-    ]
+    ],
+    observation: "萬代橋を正面に見る場所から川沿いへ歩くと、アーチの重なりと対岸の見え方が変わります。長いカウンターは、同じ橋でも少しずつ角度を変えて眺められるのが魅力です。",
+    visit: "市場の食事が先なら帰りに寄って夕景を待ち、夕食が目当てなら飲食店舗の時間と予約を優先します。",
+    extraFaq: ["大かままで一緒に回れる？","川沿いの散策のあと万代島方面へ進み、ピアBandaiを経由して大かまへ向かえます。"],
+    management: "万代テラスは新潟県の港湾緑地です。株式会社ピーエイが長期貸付を受け、株式会社ピーエイインカネイト新潟が事業の窓口を担当しています。",
+    extraPhoto: {"image":"https://www.bandaiterrace-hajimarihiroba.com/_next/static/image/src/static/images/home/concept-01.e107790345f819fbcb1459837f5ba449.jpg","alt":"万代テラスの信濃川沿いに続く夜のロングカウンター","source":"https://www.bandaiterrace-hajimarihiroba.com/"},
   },
   {
     slug: "yamanoshita-minato-land",
@@ -1043,7 +1170,11 @@ export const nearbyPlaces: NearbyPlace[] = [
     sources: [
       "https://www.city.niigata.lg.jp/higashi/shisetsu/yoka/leisure/yamanoshitaminatora.html",
       "https://www.pref.niigata.lg.jp/sec/niigata_kouwan/1356843334428.html"
-    ]
+    ],
+    observation: "遊具の船体とマストを地上から見てから、利用できる年齢・高さの遊具を選びます。船を模した公園から本物の船が通る河口へ視線を移すと、港町を題材にした設計が伝わります。",
+    visit: "港の西岸から向かう場合は、バス便と公園の閉園時間を先に確認します。帰りも山ノ下の停留所を基準にすると、子どもの遊ぶ時間を決めやすくなります。",
+    extraFaq: ["幼児連れはどこから遊ぶ？","最初に対象年齢の表示を見て、低い遊具から始めます。長い滑り台は年齢や利用条件に合う場合に回ります。"],
+    management: "公園の開園や遊具の問い合わせは、新潟市東区役所建設課が担当しています。隣の山の下みなとタワーは別施設です。",
   }
 ];
 

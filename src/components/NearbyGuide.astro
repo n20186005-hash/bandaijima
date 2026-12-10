@@ -4,7 +4,8 @@ import SectionTitle from './SectionTitle.astro';
 import { attraction } from '../config/site';
 import { nearbyPlaces, nearbyHref } from '../data/nearby';
 
-const picks = nearbyPlaces.slice(0, 2);
+const highlightedSlugs = ['bandai-bridge', 'toki-messe-observatory', 'bandai-terrace', 'ookama-plaza', 'yamanoshita-minato-land'];
+const picks = nearbyPlaces.filter((place) => highlightedSlugs.includes(place.slug));
 ---
 
 <section class="bg-paper-deep/[.68] py-14 md:py-20">
