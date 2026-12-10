@@ -1,6 +1,6 @@
 # Photo Credits
 
-All photographs are stored locally as optimized WebP files. Images were resized, compressed, and may be cropped by CSS. Copyright remains with each photographer. Derivative image files must continue to follow the corresponding license terms.
+The photographs in the table below are stored locally as optimized WebP files. Images were resized, compressed, and may be cropped by CSS. Additional destination photos are linked with their original sources on `/credits/` and on each `/nearby/` guide. Copyright remains with each photographer. Derivative image files must continue to follow the corresponding license terms.
 
 | Local file | Subject | Author | License | Original source |
 |---|---|---|---|---|

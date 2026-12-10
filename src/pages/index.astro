@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NearbyGuide from '../components/NearbyGuide.astro';
 import Icon from '../components/Icon.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ShopCard from '../components/ShopCard.astro';
@@ -101,7 +102,7 @@ const homeFaqSchema = {
 
 <BaseLayout
   title="ピアBandai（ピア万代）観光ガイド｜海鮮・寿司・営業時間・駐車場"
-  description="新潟市万代島の「みなとのマルシェ ピアBandai（ピア万代）」を楽しむ旅行ガイド。海鮮丼や寿司のおすすめ、営業時間、駐車場料金、新潟駅からのアクセス、観光モデルコースを紹介します。"
+  description="新潟市万代島の「みなとのマルシェ ピアBandai（ピア万代）」を楽しむ旅行ガイド。海鮮丼や寿司のおすすめ、営業時間、駐車場料金、新潟駅からのアクセス、観光モデルコース、周辺の観光スポットを紹介します。"
   ogImageAlt={`${fullName}（${city}・${stateProvince}）の市場エリア`}
 >
   <section class="relative min-h-[760px] overflow-hidden bg-harbor text-white md:min-h-[820px]">
@@ -425,4 +426,5 @@ const homeFaqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(homeFaqSchema)} />
 
   <SourcesSection />
+  <NearbyGuide />
 </BaseLayout>

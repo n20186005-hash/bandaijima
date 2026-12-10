@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NearbyGuide from '../components/NearbyGuide.astro';
 import PageHero from '../components/PageHero.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SectionTitle from '../components/SectionTitle.astro';
@@ -60,4 +61,5 @@ const timingNotes: { icon: TimingIcon; title: string; text: string }[] = [
   <section class="bg-harbor py-12 text-white">
     <div class="site-shell flex flex-col gap-5 md:flex-row md:items-center md:justify-between"><div><p class="text-[0.65rem] font-extrabold tracking-[0.16em] text-white/[.55]">NEXT STEP</p><h2 class="mt-2 font-serif text-2xl font-semibold">移動方法と営業時間を、最後に確認。</h2></div><div class="flex flex-wrap gap-3"><a href="/access/" class="button-secondary">アクセス・駐車場 <Icon name="arrow" size={16} /></a><a href="/hours/" class="button-secondary">営業時間 <Icon name="arrow" size={16} /></a></div></div>
   </section>
+  <NearbyGuide />
 </BaseLayout>

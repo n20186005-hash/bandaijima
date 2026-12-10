@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import Icon from '../../components/Icon.astro';
+import { absoluteUrl } from '../../config/site';
+import { nearbyPlaces, nearbyHref } from '../../data/nearby';
+
+const areas = [...new Set(nearbyPlaces.map((place) => place.area))];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'ピアBandai周辺の観光スポット',
+  itemListElement: nearbyPlaces.map((place, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: place.name,
+    url: absoluteUrl(nearbyHref(place)),
+  })),
+};
+---
+
+<BaseLayout
+  title="ピアBandai周辺の観光スポット｜萬代橋・沼垂・古町"
+  description="ピアBandaiから巡る新潟市の観光案内。万代島と信濃川、沼垂の酒蔵、古町の邸宅、白山、日本海、鳥屋野潟の見どころをエリア別に探せます。"
+  image="/images/bandai-bridge.webp"
+  ogImageAlt="新潟市の信濃川に架かる萬代橋"
+  schema={schema}
+>
+  <PageHero eyebrow="NIIGATA NEARBY" title="ピアBandai周辺の観光スポット"
+    lead="市場の食事に、信濃川の散歩や港町の建築を一つ足してみませんか。出発地や使える時間に合わせて、次の立ち寄り先を選べます。"
+    image="/images/bandai-bridge.webp" imageAlt="信濃川に架かる萬代橋" compact />
+  <Breadcrumbs items={[{ label: '周辺観光' }]} />
+  <nav class="site-shell flex flex-wrap gap-3 py-8" aria-label="エリア別に探す">
+    {areas.map((area, index) => <a class="button-quiet" href={`#area-${index + 1}`}>{area}</a>)}
+  </nav>
+
+  {areas.map((area, index) => (
+    <section id={`area-${index + 1}`} class:list={['py-12 md:py-16', index % 2 && 'bg-white/[.45]']}>
+      <div class="site-shell">
+        <SectionTitle title={area} />
+        <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {nearbyPlaces.filter((place) => place.area === area).map((place) => (
+            <li>
+              <a class="paper-panel block h-full p-6 hover:text-vermilion" href={nearbyHref(place)}>
+                <h3 class="font-serif text-xl font-semibold">{place.name}</h3>
+                <p class="body-copy mt-3 text-sm">{place.tagline}</p>
+                <Icon name="arrow" size={17} class="mt-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="site-shell py-10">
+    <a href="/course/" class="button-primary">市場と水辺を巡るモデルコース <Icon name="arrow" size={17} /></a>
+  </section>
+</BaseLayout>

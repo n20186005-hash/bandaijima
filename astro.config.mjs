@@ -5,7 +5,7 @@ import { loadEnv } from 'vite';
 
 const mode = process.env.NODE_ENV ?? 'development';
 const env = loadEnv(mode, process.cwd(), '');
-const site = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://Bandaijima.com';
+const site = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://bandaijima.com';
 
 export default defineConfig({
   site,
@@ -13,7 +13,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/404/'),
+      filter: (page) => !['/404/', '/offline/'].includes(new URL(page).pathname),
     }),
   ],
   vite: {

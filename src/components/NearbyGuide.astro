@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import { attraction } from '../config/site';
+import { nearbyPlaces, nearbyHref } from '../data/nearby';
+
+const highlightedSlugs = ['bandai-bridge', 'toki-messe-observatory', 'bandai-terrace', 'ookama-plaza', 'yamanoshita-minato-land'];
+const picks = nearbyPlaces.filter((place) => highlightedSlugs.includes(place.slug));
+---
+
+<section class="bg-paper-deep/[.68] py-14 md:py-20">
+  <div class="site-shell grid gap-8 lg:grid-cols-2 lg:items-start">
+    <div>
+      <SectionTitle eyebrow="NEARBY NIIGATA" title="市場の前後に、周辺観光。"
+        description="信濃川の橋や港の展望室から、沼垂の酒蔵、古町の邸宅まで。市場と組み合わせやすい立ち寄り先をエリア別に探せます。" />
+      <a href="/nearby/" class="button-primary mt-6">周辺観光スポットを見る <Icon name="arrow" size={17} /></a>
+    </div>
+    <div class="paper-panel p-6">
+      <h3 class="font-serif text-lg font-semibold">市場と一緒に巡るなら</h3>
+      <ul class="mt-3 divide-y divide-line">
+        {picks.map((place) => (
+          <li class="py-3"><a href={nearbyHref(place)} class="font-bold underline underline-offset-4">{place.name}</a></li>
+        ))}
+      </ul>
+      <p class="body-copy mt-4 text-sm">ピアBandaiの運営・管理 <a href={attraction.operator.url} class="underline underline-offset-4">{attraction.operator.name}</a></p>
+    </div>
+  </div>
+</section>

@@ -11,7 +11,7 @@
 - Cloudflare Workers Static Assets
 - 无数据库、无登录、无 CMS、无服务端 API
 - Google Analytics 4：`G-HXM22WWPKP`
-- 图片全部保存于 `public/images/`，页面加载不依赖外部图床
+- 既有照片保存在 `public/images/`。周边景点新增照片的出典列在各景点页及照片署名页中。
 
 Cloudflare 部署使用 `wrangler.jsonc` 的 `assets.directory = "./dist"`。这是纯静态站，因此不需要 SSR adapter，也不需要 Worker `main` 入口。
 
@@ -23,6 +23,8 @@ Cloudflare 部署使用 `wrangler.jsonc` 的 `assets.directory = "./dist"`。这
 | `/gourmet/` | 寿司、海鲜丼、牡蛎、拉面、新潟米、咖啡 |
 | `/shopping/` | 鲜鱼、新潟米、农产、地酒、伴手礼与保冷建议 |
 | `/hours/` | 各店营业时间的阅读方式和当日确认顺序 |
+| `/nearby/` | 周边景点目录（日语），按六个区域组织 |
+| `/nearby/[slug]/` | 独立景点详情、实景照片、交通、管理信息和地图 |
 | `/access/` | 步行、公交、自驾、停车、佐渡汽船与机场衔接 |
 | `/course/` | 60 分钟、2 小时、半日、乘船前路线生成器 |
 | `/faq/` | 13 个常见问题和 FAQ 结构化数据 |
