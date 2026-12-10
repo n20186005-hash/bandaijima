@@ -36,3 +36,57 @@ jobs:
               assert "https://www.google.com/maps/search/" in html, path
               assert html.count("<details") == 5, path
           PY
+      - name: Verify destination images at desktop and mobile widths
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bandaijima-browser" playwright
+          "$RUNNER_TEMP/bandaijima-browser/node_modules/.bin/playwright" install chromium
+          python3 -m http.server 4173 --directory dist > /tmp/bandaijima-http.log 2>&1 &
+          export NODE_PATH="$RUNNER_TEMP/bandaijima-browser/node_modules"
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          const origin = 'http://127.0.0.1:4173';
+          (async () => {
+            const browser = await chromium.launch();
+            const slugs = fs.readdirSync('dist/nearby', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+            const paths = slugs.map(slug => '/nearby/' + slug + '/');
+            const desktop = await browser.newContext({ viewport: {width: 1440, height: 900} });
+            const mobile = await browser.newContext({ viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true });
+            const broken = [];
+            async function check(ctx, path, imageRequired) {
+              const page = await ctx.newPage();
+              try {
+                const response = await page.goto(origin + path, {waitUntil: 'domcontentloaded', timeout: 15000});
+                if (!response.ok()) throw Error('HTTP ' + response.status());
+                await page.locator('main h1').waitFor();
+                const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+                if (overflow) throw Error('horizontal overflow');
+                if (imageRequired) {
+                  try {
+                    await page.waitForFunction(() => document.querySelector('main section img')?.naturalWidth > 0, {timeout: 10000}, {timeout: 11000});
+                  } catch {
+                    throw Error('main photograph did not load');
+                  }
+                }
+                if (path === '/' && ctx === mobile) {
+                  await page.locator('#menu-toggle').click();
+                  await page.locator('#mobile-menu a[href="/nearby/"]').waitFor();
+                }
+              } catch (error) {
+                broken.push([path, error.message]);
+              } finally {
+                await page.close();
+              }
+            }
+            await check(desktop, '/', true);
+            await check(mobile, '/', true);
+            await check(mobile, '/nearby/', true);
+            await check(mobile, '/nearby/toki-messe-observatory/', true);
+            for (let i = 0; i < paths.length; i += 5) {
+              await Promise.all(paths.slice(i, i + 5).map(path => check(desktop, path, true)));
+            }
+            await browser.close();
+            console.log(JSON.stringify({destinationCount: paths.length, failures: broken}));
+            if (broken.length) process.exitCode = 1;
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
