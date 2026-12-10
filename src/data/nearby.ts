@@ -953,6 +953,97 @@ export const nearbyPlaces: NearbyPlace[] = [
       "https://kanbarajinja.jp/",
       "https://www.nvcb.or.jp/spot/detail_1132.html"
     ]
+  },
+  {
+    slug: "ookama-plaza",
+    name: "万代島多目的広場 大かま",
+    area: "万代・信濃川",
+    address: "新潟県新潟市中央区万代島4番地2",
+    tagline: "魚の荷さばき場だった大屋根の下で、港散歩のひと休み",
+    about: "水産物の荷さばき施設を改修した屋内広場と、信濃川沿いの屋外広場から成る公共施設です。かまぼこ型の屋根が建物の目印。一般開放の日は屋内でひと休みでき、催事の日には同じ空間が会場に変わります。",
+    operator: "万代島多目的広場にぎわい創出委員会（新潟市の指定管理者）",
+    hours: "通常9:00〜21:00。専用利用や点検による変更は施設の予定表へ",
+    fee: "一般開放時の入館無料。催事や専用利用は別",
+    access: "ピアBandaiから朱鷺メッセ方面へ港沿いに進みます。新潟駅からバスに乗る場合は「朱鷺メッセ」下車。専用駐車場はなく、万代島の周辺駐車場を利用します。",
+    route: [
+      "万代島4番地2のかまぼこ型の建物を目指す",
+      "入口の案内で一般開放か専用利用かを確かめる",
+      "屋外広場へ出て、水辺から大屋根と港を眺める"
+    ],
+    photoTip: "屋外広場から屋根の弧が見える角度を探します。催事開催中の屋内を撮る場合は、来場者の動線を空けます。",
+    note: "イベントで屋内を専用利用する日があります。子どもの外遊びや休憩を目当てに訪ねる日は、先に一般開放の予定を確認します。",
+    faq: [
+      "雨の日も休憩に使える？",
+      "一般開放の日は屋根の下で休憩できます。催事で屋内が貸切の日は利用条件が異なります。"
+    ],
+    image: "https://tjniigata.jp/assets/uploads/2018/03/354e2ed71de8aa5c5766acdeb08e7e62.jpg",
+    imageAlt: "旧荷さばき場を改修した大かまの屋内広場とアーチ型の屋根",
+    photoSource: "https://tjniigata.jp/outing/201804058ookama/",
+    sources: [
+      "https://www.niigata-ookama.com/guide",
+      "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/bunka/bandaijima_hiroba.html",
+      "https://www.city.niigata.lg.jp/shisei/seisaku/PPP/shiteikanri/sitei4/n_siteijyoukyou03.html"
+    ]
+  },
+  {
+    slug: "bandai-terrace",
+    name: "万代テラス ハジマリヒロバ",
+    area: "万代・信濃川",
+    address: "新潟県新潟市中央区万代3丁目2526-2",
+    tagline: "信濃川沿いのカウンターで、萬代橋と夕景を眺める",
+    about: "万代島地区の港湾緑地にある水辺の広場です。2026年4月の改装で、川に面したロングカウンターや屋内席のあるバーベキュー施設が整いました。市場へ向かう前に橋を眺めたり、帰りに川辺でひと息ついたりできます。",
+    operator: "新潟県の港湾緑地。株式会社ピーエイが長期貸付を受け、株式会社ピーエイインカネイト新潟が事業窓口を担当",
+    hours: "飲食店・バーベキュー施設は11:00〜22:00の案内。催事や予約枠は施設公式サイトへ",
+    fee: "ロングカウンターでの休憩は無料。飲食・バーベキューは有料",
+    access: "新潟駅万代口から徒歩約15分。バスは「万代シティバスセンター前」から徒歩約5分。地図では萬代橋の万代側にあるハジマリヒロバを指定します。",
+    route: [
+      "萬代橋の万代側から信濃川沿いの広場へ",
+      "川に面したカウンターで橋と対岸の街並みを眺める",
+      "水辺の散策を続け、ピアBandaiと大かま方面へ"
+    ],
+    photoTip: "日没前は河岸から萬代橋のアーチを、日没後は橋の灯りと水面の反射を狙います。",
+    note: "食事やバーベキューを利用する場合は営業と予約枠を確認します。イベントの設営中は通行できる範囲の表示に従います。",
+    faq: [
+      "飲食店を利用しなくても座れる？",
+      "川沿いのロングカウンターは飲食店を利用しない人も休憩に使えます。"
+    ],
+    image: "https://pbs.twimg.com/media/HIf9T6rbQAEPsH6.jpg",
+    imageAlt: "万代テラスの信濃川沿いに並ぶ席",
+    photoSource: "https://x.com/bandaiterrace",
+    sources: [
+      "https://www.bandaiterrace-hajimarihiroba.com/",
+      "https://www.pref.niigata.lg.jp/site/kowanshinko/bandaiterrace-r8renewal.html"
+    ]
+  },
+  {
+    slug: "yamanoshita-minato-land",
+    name: "山の下みなとランド",
+    area: "日本海・港の河口",
+    address: "新潟県新潟市東区臨海町（山の下みなとタワー隣）",
+    tagline: "新潟西港の東岸で、帆船の遊具とローラー滑り台を楽しむ",
+    about: "2007年開園の屋外公園です。港町をイメージした帆船型の遊具と、全長約25メートルのローラー滑り台が目印。船の形をした遊具からは信濃川の河口が見えます。",
+    operator: "新潟市東区役所 建設課（公園の管理窓口）",
+    hours: "4・5月9:00〜18:30、6〜8月9:00〜19:00、9月9:00〜18:00、10・11月9:00〜16:30。12〜3月は冬季閉園",
+    fee: "入園無料",
+    access: "新潟駅から臨港病院方面の路線バスで「山ノ下」下車、徒歩約3分。駐車場は60台で、土日祝には臨時駐車場の案内もあります。",
+    route: [
+      "東区臨海町の公園入口から帆船型遊具へ",
+      "対象年齢の表示を見て、遊具やローラー滑り台へ",
+      "遊んだあとに河口の景色が見える場所でひと休み"
+    ],
+    photoTip: "帆船の全体を写すなら、遊具から少し離れてマストと船体を同じ画面に入れます。",
+    note: "12月から3月は遊具のある公園が閉園です。隣接するタワーは別施設で、開館日は県の案内を確認します。",
+    faq: [
+      "冬に子どもを連れて遊びに行ける？",
+      "公園は12月から3月まで閉園します。帆船遊具や滑り台を目当てにするなら4月から11月に計画します。"
+    ],
+    image: "https://storage.googleapis.com/and-komachi_bucket/wsdb/db/%E3%81%8A%E3%81%A7%E3%81%8B%E3%81%91DB/%E6%96%B0%E6%BD%9F%E5%B8%82%E6%9D%B1%E5%8C%BA/%E6%96%B0%E6%BD%9F%E5%B8%82-%E5%B1%B1%E3%81%AE%E4%B8%8B%E3%81%BF%E3%81%AA%E3%81%A8%E3%83%A9%E3%83%B3%E3%83%89/%EF%BD%8B%EF%BD%8B130720%E5%B1%B1%E3%81%AE%E4%B8%8B%E3%81%BF%E3%81%AA%E3%81%A8%E3%83%A9%E3%83%B3%E3%83%89_%E5%85%A8%E6%99%AF_m.JPG",
+    imageAlt: "山の下みなとランドの帆船型遊具と周囲の滑り台",
+    photoSource: "https://www.andkomachi.com/spot/outing/120134",
+    sources: [
+      "https://www.city.niigata.lg.jp/higashi/shisetsu/yoka/leisure/yamanoshitaminatora.html",
+      "https://www.pref.niigata.lg.jp/sec/niigata_kouwan/1356843334428.html"
+    ]
   }
 ];
 
