@@ -36,15 +36,29 @@ const details = [
   { label: '管理・運営の窓口', value: place.operator },
   { label: '開館・利用時間', value: place.hours },
   { label: '料金', value: place.fee },
+  { label: '滞在の目安', value: place.duration },
 ];
 const faq = [
   place.faq,
   place.extraFaq,
+  place.planningFaq,
   ['入口へはどう行く？', place.access],
   ['何から見て回るとよい？', `${place.route[0]}。続けて${place.route[1]}。`],
   ['利用時に気を付けることは？', place.note],
   ['どの位置から撮るとよい？', place.photoTip],
 ];
+const stayByArea: Record<string, string> = {
+  '万代・信濃川': '市場の朝ごはんと信濃川の夕景を両方楽しむなら、万代から新潟駅万代口の間に泊まると徒歩の行程を組みやすくなります。早朝の佐渡航路を使う日は、ターミナルまでの移動も宿選びに入れましょう。',
+  '新潟島・古町': '古町の歴史建築や市場通りを中心に歩くなら、古町・本町側に宿を取ると昼の散策と夜の食事をつなぎやすくなります。翌朝に鉄道を使う場合は新潟駅万代口側も候補です。',
+  '沼垂・発酵の町': '沼垂で午前の蔵見学を予約するなら、新潟駅万代口側を起点にすると行きやすくなります。市場で買ったものを持って回らず、最後に買い物をする順番も組めます。',
+  '白山・文化施設': '白山の公演と古町の夕食を組み合わせるなら、古町側の宿を拠点にできます。駅に泊まる場合は、終演後のバスの時刻を先に調べておきましょう。',
+  '日本海・港の河口': '海岸や港の公園をバスで回るなら、新潟駅万代口側に泊まると翌朝の便に乗りやすくなります。車なら、海岸入口までの経路と宿の駐車条件を合わせて比べます。',
+  '鳥屋野潟・親子で寄れる場所': '科学館や花の施設を親子で回る日は、新潟駅南口側や車を出しやすい宿を起点にすると、午前の投映や体験に間に合う計画を立てやすくなります。',
+};
+const stay = stayByArea[place.area];
+const ratingLabel = place.rating
+  ? `Google マップ ${place.rating.score.toFixed(1)}／5（${place.rating.count.toLocaleString('ja-JP')}件）`
+  : 'Google マップで評価・クチコミを見る';
 ---
 
 <BaseLayout title={`${place.name}の観光ガイド｜新潟市`} description={description}
@@ -54,6 +68,7 @@ const faq = [
     <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
       <span>{place.hours}</span>
       <a href={map} class="button-secondary">{place.name}をGoogle マップで見る <Icon name="arrow" size={16} /></a>
+      <a href={map} class="underline underline-offset-4">{ratingLabel}</a>
     </div>
   </PageHero>
   <Breadcrumbs items={[{ label: '周辺観光', href: '/nearby/' }, { label: place.name }]} />
@@ -61,17 +76,22 @@ const faq = [
   <section class="section-space">
     <div class="site-shell grid items-start gap-10 lg:grid-cols-[1fr_.85fr]">
       <div>
-        <SectionTitle title={`${place.name}について`} />
-        <p class="body-copy mt-5" data-place-management>
-          {place.management ?? <><strong>管理・運営の窓口</strong>　{place.operator}</>}
-        </p>
-        <p class="body-copy mt-4">{place.about}</p>
-        <p class="body-copy mt-5"><strong>訪問時のポイント</strong>　{place.note}</p>
+        <SectionTitle title="散策のはじめに" description={place.about} />
+        <h3 class="mt-6 font-serif text-lg font-semibold">観光の組み立て方</h3>
+        <p class="body-copy mt-3" data-place-visit>{place.visit}</p>
+        <h3 class="mt-6 font-serif text-lg font-semibold">見どころ</h3>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          {place.features.map((feature) => <li class="body-copy">{feature}</li>)}
+        </ul>
         <p class="mt-5 text-sm"><a class="underline underline-offset-4" href={place.photoSource}>写真の出典</a></p>
       </div>
-      <div class="paper-panel p-6 md:p-8">
-        <h2 class="font-serif text-xl font-semibold">基本情報</h2>
-        <dl class="mt-4 divide-y divide-line">
+      <aside class="paper-panel p-6 md:p-8">
+        <h2 class="font-serif text-xl font-semibold">{place.name}について</h2>
+        <p class="body-copy mt-4" data-place-management>
+          {place.management ?? <><strong>管理・運営の窓口</strong>　{place.operator}</>}
+        </p>
+        <h3 class="mt-6 font-serif text-lg font-semibold">基本情報</h3>
+        <dl class="mt-3 divide-y divide-line">
           {details.map((detail) => (
             <div class="grid gap-1 py-3 text-sm sm:grid-cols-[8rem_1fr]">
               <dt class="font-bold">{detail.label}</dt>
@@ -80,49 +100,72 @@ const faq = [
           ))}
         </dl>
         <a href={place.sources[0]} class="button-quiet mt-3">施設・交通の案内 <Icon name="arrow" size={16} /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-white/[.45] py-14 md:py-20">
+    <div class="site-shell grid items-start gap-8 md:grid-cols-3">
+      <div><SectionTitle title="開館・利用時間" description={place.hours} /></div>
+      <div><SectionTitle title="入場料・利用料金" description={place.fee} /></div>
+      <div><SectionTitle title="交通手段" description={place.access} /></div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="site-shell grid items-start gap-8 lg:grid-cols-2">
+      <div>
+        <SectionTitle title="現地で見つける魅力" description={place.observation} />
+        <h3 class="mt-6 font-serif text-lg font-semibold">現地の巡り方</h3>
+        <ol class="mt-4 list-decimal space-y-3 pl-6">
+          {place.route.map((step) => <li class="body-copy">{step}</li>)}
+        </ol>
+        <h3 class="mt-6 font-serif text-lg font-semibold">訪問時の注意</h3>
+        <p class="body-copy mt-3">{place.note}</p>
+      </div>
+      <div class="paper-panel p-6 md:p-8">
+        <h2 class="font-serif text-xl font-semibold">写真を撮るなら</h2>
+        <p class="body-copy mt-3">{place.photoTip}</p>
+        {place.extraPhoto && (
+          <figure class="mt-5">
+            <img class="aspect-[3/2] w-full object-cover" src={place.extraPhoto.image} alt={place.extraPhoto.alt}
+              width="960" height="640" loading="lazy" />
+            <figcaption class="mt-3 text-sm text-ink-soft">
+              {place.extraPhoto.alt} · <a href={place.extraPhoto.source} class="underline underline-offset-4">写真の出典</a>
+            </figcaption>
+          </figure>
+        )}
       </div>
     </div>
   </section>
 
   <section class="bg-white/[.45] py-14 md:py-20">
-    <div class="site-shell grid items-start gap-8 lg:grid-cols-2">
-      <div>
-        <SectionTitle title="見どころと歩き方" description={place.observation} />
-        <h3 class="mt-6 font-serif text-lg font-semibold">旅程に組み込むなら</h3>
-        <p class="body-copy mt-3" data-place-visit>{place.visit}</p>
-      </div>
-      {place.extraPhoto && (
-        <figure>
-          <img class="aspect-[3/2] w-full object-cover" src={place.extraPhoto.image} alt={place.extraPhoto.alt}
-            width="960" height="640" loading="lazy" />
-          <figcaption class="mt-3 text-sm text-ink-soft">
-            {place.extraPhoto.alt} · <a href={place.extraPhoto.source} class="underline underline-offset-4">写真の出典</a>
-          </figcaption>
-        </figure>
-      )}
-    </div>
-  </section>
-
-  <section class="section-space">
     <div class="site-shell grid gap-8 lg:grid-cols-2">
       <div>
-        <SectionTitle title="アクセス" description={place.access} />
-        <p class="mt-4 text-sm text-ink-soft">{place.address}</p>
-        <a href={map} class="button-primary mt-6">{place.name}の入口と経路を確認 <Icon name="arrow" size={16} /></a>
+        <SectionTitle title="宿泊エリアの選び方" description={stay} />
+        <a href="https://www.nvcb.or.jp/stay" class="button-quiet mt-5">新潟市観光ガイドの宿泊情報 <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="paper-panel p-6 md:p-8">
-        <h2 class="font-serif text-xl font-semibold">現地の巡り方</h2>
-        <ol class="mt-4 list-decimal space-y-3 pl-6">
-          {place.route.map((step) => <li class="body-copy">{step}</li>)}
-        </ol>
-        <h3 class="mt-6 font-serif text-lg font-semibold">写真を撮るなら</h3>
-        <p class="body-copy mt-3">{place.photoTip}</p>
+      <div>
+        <SectionTitle title="旅行者の評価・クチコミ" />
+        {place.rating && <p class="body-copy mt-3">{ratingLabel} · 2026年12月10日参照</p>}
+        <a href={map} class="button-quiet mt-5">Google マップでこの場所の評価・クチコミを読む <Icon name="arrow" size={16} /></a>
       </div>
     </div>
   </section>
 
   <section class="section-space">
     <div class="site-shell grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionTitle title="交通ガイド" />
+        <address class="body-copy mt-4 not-italic">{place.address}</address>
+        <a href={map} class="button-primary mt-5">{place.name}の入口と経路を確認 <Icon name="arrow" size={16} /></a>
+        <h3 class="mt-7 font-serif text-xl font-semibold">訪問前に見る資料</h3>
+        <ul class="mt-4 space-y-3">
+          {place.sources.map((source) => (
+            <li><a href={source} class="underline underline-offset-4">{new URL(source).hostname}</a></li>
+          ))}
+        </ul>
+      </div>
       <div>
         <SectionTitle title="よくある質問" />
         <div class="mt-6 divide-y divide-line border-y border-line">
@@ -134,22 +177,12 @@ const faq = [
           ))}
         </div>
       </div>
-      <div>
-        <SectionTitle title="旅行者のクチコミ" />
-        <a href={map} class="button-quiet mt-5">Google マップでこの場所の評価・クチコミを読む <Icon name="arrow" size={16} /></a>
-        <h2 class="mt-10 font-serif text-xl font-semibold">訪問前に見る資料</h2>
-        <ul class="mt-4 space-y-3">
-          {place.sources.map((source) => (
-            <li><a href={source} class="underline underline-offset-4">{new URL(source).hostname}</a></li>
-          ))}
-        </ul>
-      </div>
     </div>
   </section>
 
   <section class="bg-paper-deep/[.68] py-12">
     <div class="site-shell">
-      <SectionTitle title="近くの立ち寄り先" />
+      <SectionTitle title="もっと周辺を巡る" />
       <ul class="mt-6 flex flex-wrap gap-3">
         {related.map((candidate) => <li><a href={nearbyHref(candidate)} class="button-quiet">{candidate.name}</a></li>)}
         <li><a href="/nearby/" class="button-quiet">周辺観光をすべて見る</a></li>
