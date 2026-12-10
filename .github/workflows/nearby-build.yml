@@ -1,0 +1,38 @@
+name: Validate nearby guides
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.17.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Check generated guides and sitemap
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          root = Path("dist")
+          details = sorted((root / "nearby").glob("*/index.html"))
+          assert len(details) == 31, details
+          assert (root / "nearby/index.html").is_file()
+          sitemap = {
+              loc.text for file in root.glob("sitemap-*.xml")
+              for loc in ET.parse(file).getroot().iter()
+              if loc.tag.endswith("}loc")
+          }
+          for page in details:
+              html = page.read_text()
+              path = "/nearby/" + page.parent.name + "/"
+              assert "https://bandaijima.com" + path in sitemap, path
+              assert '<html lang="ja">' in html, path
+              assert html.count("<h1") == 1, path
+              assert "https://www.google.com/maps/search/" in html, path
+              assert html.count("<details") == 5, path
+          PY
