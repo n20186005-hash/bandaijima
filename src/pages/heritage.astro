@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NearbyGuide from '../components/NearbyGuide.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import SourcesSection from '../components/SourcesSection.astro';
@@ -189,4 +190,5 @@ const readingGuides = [
     lead={`当サイトは${fullName}（${shortName}）の非公式ガイドです。歴史と由来に関する記述は、公的機関および公式観光情報の公開内容を出典とし、確認できない細部は断定を避けて記述しています。`}
     extra={heritageSourceItems}
   />
+  <NearbyGuide />
 </BaseLayout>

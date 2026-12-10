@@ -50,6 +50,10 @@ export const attraction = {
   /** 施設公式サイト */
   officialSiteUrl: 'https://www.bandai-nigiwai.jp/',
   officialSiteLabel: 'みなとのマルシェ ピアBandai 公式サイト',
+  operator: {
+    name: '万代にぎわい創造株式会社',
+    url: 'https://www.bandai-nigiwai.jp/contact/',
+  },
   /** 权威出站链接（政府・公式観光） */
   govtTourismUrl: 'https://www.nvcb.or.jp/',
   govtTourismLabel: '新潟市観光ガイド（公益財団法人 新潟市観光コンベンション協会）',
@@ -107,6 +111,7 @@ export const siteConfig = {
     { label: 'タイプ別プラン', href: '/plan/' },
     { label: '歴史・伝承', href: '/heritage/' },
     { label: 'よくある質問', href: '/faq/' },
+    { label: '周辺観光', href: '/nearby/' },
   ],
   /** ヘッダーに表示する主要導線（デスクトップ） */
   navPrimary: [
@@ -117,6 +122,7 @@ export const siteConfig = {
     { label: '歴史・伝承', href: '/heritage/' },
     { label: 'アクセス', href: '/access/' },
     { label: 'よくある質問', href: '/faq/' },
+    { label: '周辺観光', href: '/nearby/' },
   ],
 } as const;
 

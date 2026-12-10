@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import Icon from '../../components/Icon.astro';
+import { absoluteUrl } from '../../config/site';
+import { nearbyPlaces, nearbyHref, nearbyMap, type NearbyPlace } from '../../data/nearby';
+
+export function getStaticPaths() {
+  return nearbyPlaces.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props {
+  place: NearbyPlace;
+}
+
+const { place } = Astro.props;
+const map = nearbyMap(place);
+const related = nearbyPlaces.filter((candidate) => candidate.slug !== place.slug && candidate.area === place.area).slice(0, 3);
+const description = `${place.name}（新潟市）の観光案内。${place.tagline}。入口、開館時間、料金、アクセスと現地の巡り方を紹介します。`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': absoluteUrl(`${nearbyHref(place)}#attraction`),
+  name: place.name,
+  description: place.about,
+  url: absoluteUrl(nearbyHref(place)),
+  image: absoluteUrl(place.image),
+  address: place.address,
+  hasMap: map,
+};
+const details = [
+  { label: '所在地・入口', value: place.address },
+  { label: 'エリア', value: place.area },
+  { label: '管理・運営の窓口', value: place.operator },
+  { label: '開館・利用時間', value: place.hours },
+  { label: '料金', value: place.fee },
+];
+const faq = [
+  place.faq,
+  ['入口へはどう行く？', place.access],
+  ['何から見て回るとよい？', `${place.route[0]}。続けて${place.route[1]}。`],
+  ['利用時に気を付けることは？', place.note],
+  ['どの位置から撮るとよい？', place.photoTip],
+];
+---
+
+<BaseLayout title={`${place.name}の観光ガイド｜新潟市`} description={description}
+  image={place.image} ogImageAlt={place.imageAlt} schema={schema}>
+  <PageHero eyebrow={place.area} title={place.name} lead={place.tagline}
+    image={place.image} imageAlt={place.imageAlt} compact>
+    <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
+      <span>{place.hours}</span>
+      <a href={map} class="button-secondary">Google マップで場所とクチコミを見る <Icon name="arrow" size={16} /></a>
+    </div>
+  </PageHero>
+  <Breadcrumbs items={[{ label: '周辺観光', href: '/nearby/' }, { label: place.name }]} />
+
+  <section class="section-space">
+    <div class="site-shell grid items-start gap-10 lg:grid-cols-[1fr_.85fr]">
+      <div>
+        <SectionTitle title={`${place.name}について`} description={place.about} />
+        <p class="body-copy mt-5"><strong>管理・運営の窓口</strong>　{place.operator}</p>
+        <p class="body-copy mt-5"><strong>訪問時のポイント</strong>　{place.note}</p>
+        <p class="mt-5 text-sm"><a class="underline underline-offset-4" href={place.photoSource}>写真の出典</a></p>
+      </div>
+      <div class="paper-panel p-6 md:p-8">
+        <h2 class="font-serif text-xl font-semibold">基本情報</h2>
+        <dl class="mt-4 divide-y divide-line">
+          {details.map((detail) => (
+            <div class="grid gap-1 py-3 text-sm sm:grid-cols-[8rem_1fr]">
+              <dt class="font-bold">{detail.label}</dt>
+              <dd class="body-copy">{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href={place.sources[0]} class="button-quiet mt-3">施設・交通の案内 <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white/[.45] py-14 md:py-20">
+    <div class="site-shell grid gap-8 lg:grid-cols-2">
+      <div>
+        <SectionTitle title="アクセス" description={place.access} />
+        <p class="mt-4 text-sm text-ink-soft">{place.address}</p>
+        <a href={map} class="button-primary mt-6">地図と経路を開く <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="paper-panel p-6 md:p-8">
+        <h2 class="font-serif text-xl font-semibold">現地の巡り方</h2>
+        <ol class="mt-4 list-decimal space-y-3 pl-6">
+          {place.route.map((step) => <li class="body-copy">{step}</li>)}
+        </ol>
+        <h3 class="mt-6 font-serif text-lg font-semibold">写真を撮るなら</h3>
+        <p class="body-copy mt-3">{place.photoTip}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="site-shell grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionTitle title="よくある質問" />
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          {faq.map(([question, answer]) => (
+            <details class="py-4">
+              <summary class="cursor-pointer font-bold">{question}</summary>
+              <p class="body-copy mt-3">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div>
+        <SectionTitle title="旅行者のクチコミ" />
+        <a href={map} class="button-quiet mt-5">Google マップでこの場所の評価・クチコミを読む <Icon name="arrow" size={16} /></a>
+        <h2 class="mt-10 font-serif text-xl font-semibold">訪問前に見る資料</h2>
+        <ul class="mt-4 space-y-3">
+          {place.sources.map((source) => (
+            <li><a href={source} class="underline underline-offset-4">{new URL(source).hostname}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper-deep/[.68] py-12">
+    <div class="site-shell">
+      <SectionTitle title="近くの立ち寄り先" />
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {related.map((candidate) => <li><a href={nearbyHref(candidate)} class="button-quiet">{candidate.name}</a></li>)}
+        <li><a href="/nearby/" class="button-quiet">周辺観光をすべて見る</a></li>
+        <li><a href="/" class="button-quiet">ピアBandaiのガイドへ</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
