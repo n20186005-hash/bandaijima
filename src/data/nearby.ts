@@ -644,9 +644,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "子どもと時間が短いときは？",
       "大水槽を軸に、上演時刻が合えばショーを一つ加えます。まず当日の案内を確認します。"
     ],
-    image: "https://photo.nvcb.or.jp/photo/medium/000800.jpg",
-    imageAlt: "マリンピア日本海のイルカショー",
-    photoSource: "https://photo.nvcb.or.jp/detail/index/c/000800?a=subcategory&k=11",
+    image: "https://tjniigata.jp/assets/uploads/2025/04/802d30185265b56ed064eaa5f2f77548-760x428.jpg",
+    imageAlt: "マリンピア日本海の日本海大水槽を泳ぐマイワシ",
+    photoSource: "https://tjniigata.jp/outing/202505_marinepia/",
     sources: [
       "https://www.marinepia.or.jp/access/",
       "https://www.nvcb.or.jp/spot/detail_1201.html"
