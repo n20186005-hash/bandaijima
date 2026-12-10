@@ -133,9 +133,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "みなとぴあと一緒に回れる？",
       "同じ川側の港町エリアです。館の案内ではみなとぴあ駐車場から徒歩約12分です。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/blog_image/725/trim.900/3/2?v=326e6564481bceed41306432ab04bd12d3e445c8",
-    imageAlt: "新潟市文化財 旧小澤家住宅の見どころ、木造の商家",
-    photoSource: "https://niigata-kankou.or.jp/spot/44034",
+    image: "https://view.japan-web-magazine.com/wp-content/uploads/2023/05/ozawake-jutaku-niigata-japan-1536x1024.jpg",
+    imageAlt: "旧小澤家住宅の座敷",
+    photoSource: "https://view.japan-web-magazine.com/ozawake-jutaku-niigata-japan",
     sources: [
       "https://www.nchm.jp/ozawake/?page_id=35",
       "https://www.nchm.jp/ozawake/?page_id=39"
@@ -375,9 +375,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "神社も同じ入口から回れる？",
       "公園と神社は隣接します。庭園散歩と参拝を続けて組めます。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/attraction_image/4050/trim.900/3/2?v=d374cfe118e51fea2c9cc6242291aafc93114a55",
-    imageAlt: "白山公園の見どころ、池と植栽",
-    photoSource: "https://niigata-kankou.or.jp/spot/16002",
+    image: "https://oniwa.garden/wp-content/img/15_niigata/2111_niigata_hakusan/01.jpeg",
+    imageAlt: "白山公園の池と回遊式庭園",
+    photoSource: "https://oniwa.garden/hakusan-park-%E7%99%BD%E5%B1%B1%E5%85%AC%E5%9C%92/",
     sources: [
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/leisure/hakusan.html",
       "https://niigata-kankou.or.jp/spot/detail_16002.html"
@@ -435,9 +435,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "公演名が同じでも入口は変わる？",
       "チケット記載の会場名を確認し、館内案内でホール・劇場・能楽堂を見分けます。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/attraction_image/11055/trim.900/3/2?v=389c07f871b84ed1164ba15a5cd699f2e6a245c4",
-    imageAlt: "りゅーとぴあ 新潟市民芸術文化会館の見どころ、文化会館の外観",
-    photoSource: "https://niigata-kankou.or.jp/location/site/40613",
+    image: "https://www.nvcb.or.jp/lsc/upfile/spot/0001/0060/10060_1_l.jpg",
+    imageAlt: "りゅーとぴあの外観",
+    photoSource: "https://www.nvcb.or.jp/n-csc/post/culturalfacilities/detail_10060.html",
     sources: [
       "https://www.ryutopia.or.jp/information/calendar/",
       "https://www.ryutopia.or.jp/traffic/access/"
@@ -644,9 +644,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "子どもと時間が短いときは？",
       "大水槽を軸に、上演時刻が合えばショーを一つ加えます。まず当日の案内を確認します。"
     ],
-    image: "https://s3.ap-northeast-1.amazonaws.com/bukkenmatome.nxin.jp/life/images/2024/05/17102856/2387_1pixta_85832556_M.jpg",
-    imageAlt: "新潟市水族館マリンピア日本海の見どころ、水族館の入口",
-    photoSource: "https://www.homes.co.jp/life/cl-stage/cm-parenting/52998/",
+    image: "https://photo.nvcb.or.jp/photo/medium/000800.jpg",
+    imageAlt: "マリンピア日本海のイルカショー",
+    photoSource: "https://photo.nvcb.or.jp/detail/index/c/000800?a=subcategory&k=11",
     sources: [
       "https://www.marinepia.or.jp/access/",
       "https://www.nvcb.or.jp/spot/detail_1201.html"
@@ -674,9 +674,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "冬でも海水浴できる？",
       "遊泳は市が案内する監視期間と当日の掲示に従います。冬の訪問は砂浜を眺める散策として計画します。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/attraction_image/9202/trim.900/3/2?v=9ad5f84a53052d1dc7d1653298a2469f79340266",
-    imageAlt: "日和山浜海水浴場の見どころ、海水浴場の砂浜",
-    photoSource: "https://niigata-kankou.or.jp/spot/5631",
+    image: "https://tjniigata.jp/assets/uploads/2023/06/8c2dc12e846c549b7c486feaf4c4b1e2-760x570.jpg",
+    imageAlt: "日和山浜海水浴場の砂浜",
+    photoSource: "https://tjniigata.jp/special/202307hamabering/",
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1275.html",
       "https://www.nvcb.or.jp/feature/23056"
@@ -735,9 +735,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "浜茶屋を使うには？",
       "店ごとに営業日や利用条件が違います。利用したい店舗を決め、出発前に営業日を確認します。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/attraction_image/26251/keep/1200?v=5af3eb0dc435bc10367edda7a6b8b741d46e67a4",
-    imageAlt: "関屋浜海水浴場の見どころ、海水浴場の砂浜",
-    photoSource: "https://niigata-kankou.or.jp/spot/5630",
+    image: "https://tjniigata.jp/assets/uploads/2025/04/01_sea-point-NIIGATA-1024x768.jpg",
+    imageAlt: "関屋浜でのスタンドアップパドル体験",
+    photoSource: "https://tjniigata.jp/outing/202505seapointniigata/",
     sources: [
       "https://www.nvcb.or.jp/spot/detail_1276.html",
       "https://seapoint.info/"
@@ -795,9 +795,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "庭だけ見学できる？",
       "庭園の見学は無料です。貸室や和室の利用時間とは分けて計画できます。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/blog_paragraph_image/15865/keep/1200?v=36c6b9ce2b251fdd5ef1785057fa2c135c01cab3",
-    imageAlt: "新潟市天寿園の見どころ、秋の庭園",
-    photoSource: "https://niigata-kankou.or.jp/blog/851",
+    image: "https://www.nvcb.or.jp/lsc/upfile/spot/0000/1043/1043_4_l.jpg",
+    imageAlt: "天寿園の中国庭園の建物と滝",
+    photoSource: "https://www.nvcb.or.jp/spot/detail_1043.html",
     sources: [
       "https://tenjyuen.com/",
       "https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/leisure/tenjuen.html"
@@ -855,9 +855,9 @@ export const nearbyPlaces: NearbyPlace[] = [
       "駐車サービスはどこで確認？",
       "対象となる体験や施設の条件があるため、利用前に公式アクセス案内の駐車欄を確認します。"
     ],
-    image: "https://niigata-kankou.or.jp/image/rendering/attraction_image/12051/keep/1200?v=5e00d8fa1fdcd72a644d1275ba948fe7c8486d79",
-    imageAlt: "いくとぴあ食花の見どころ、庭園の花壇",
-    photoSource: "https://niigata-kankou.or.jp/location/site/41231",
+    image: "https://storage.googleapis.com/and-komachi_bucket/wsdb/db/おでかけDB/新潟市中央区/清五郎_いくとぴあ食花/od140719_いくとぴあ食花_05_L.JPG",
+    imageAlt: "いくとぴあ食花の花壇",
+    photoSource: "https://www.andkomachi.com/spot/outing/128763",
     sources: [
       "https://www.ikutopia.com/access/",
       "https://www.ikutopia.art/access/"
