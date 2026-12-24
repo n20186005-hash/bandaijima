@@ -1,5 +1,5 @@
 /* みなと日和 - オフライン対応のためのキャッシュ制御 */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `minato-dayori-${VERSION}`;
 const OFFLINE_URL = '/offline/';
 
@@ -100,6 +100,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/analytics-frame.html') return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request));

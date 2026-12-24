@@ -112,15 +112,6 @@ const jsonLd = schema ?? defaultSchema;
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.gaId}`}></script>
-    <script is:inline define:vars={{ gaId: siteConfig.gaId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaId, { anonymize_ip: true });
-    </script>
-
     <!-- PWA: Service Worker 登録 -->
     <script is:inline>
       if ('serviceWorker' in navigator) {
@@ -137,5 +128,88 @@ const jsonLd = schema ?? defaultSchema;
       <slot />
     </main>
     <Footer />
+    <script is:inline define:vars={{ gaId: siteConfig.gaId }}>
+      const consentKey = 'bandaijima.analytics-consent.v1';
+      const controls = document.querySelector('#analytics-settings-controls');
+      const status = document.querySelector('#analytics-settings-status');
+      let frame = null;
+      let leaving = false;
+      let storageFailed = false;
+
+      function readChoice() {
+        try {
+          return storageFailed ? null : localStorage.getItem(consentKey);
+        } catch {
+          storageFailed = true;
+          return null;
+        }
+      }
+
+      function removeFrame() {
+        if (!frame) return;
+        try {
+          const frameWindow = frame.contentWindow;
+          if (frameWindow?.location.origin === location.origin) {
+            Reflect.set(frameWindow, `ga-disable-${gaId}`, true);
+          }
+        } catch {
+          // A failed or redirected frame must still be removed.
+        }
+        frame.remove();
+        frame = null;
+      }
+
+      function syncAnalytics() {
+        const choice = readChoice();
+        if (status) {
+          status.textContent = storageFailed ? '設定を保存できないため、アクセス解析は停止しています。'
+            : choice === 'granted' ? 'アクセス解析を許可しています。'
+            : choice === 'denied' ? 'アクセス解析を許可していません。'
+            : '未選択です。アクセス解析は停止しています。';
+        }
+
+        if (leaving || choice !== 'granted') {
+          removeFrame();
+          return;
+        }
+        if (frame) return;
+
+        frame = document.createElement('iframe');
+        frame.id = 'bandaijima-analytics-frame';
+        frame.title = 'アクセス解析';
+        frame.hidden = true;
+        frame.referrerPolicy = 'no-referrer';
+        frame.src = '/analytics-frame.html';
+        document.body.append(frame);
+      }
+
+      controls?.querySelectorAll('button[data-analytics-choice]').forEach((button) => {
+        button.addEventListener('click', () => {
+          try {
+            localStorage.setItem(consentKey, button.dataset.analyticsChoice);
+            storageFailed = false;
+          } catch {
+            storageFailed = true;
+          }
+          syncAnalytics();
+        });
+      });
+      if (controls) controls.hidden = false;
+
+      window.addEventListener('storage', (event) => {
+        if (event.key !== consentKey && event.key !== null) return;
+        if (event.newValue !== 'granted') removeFrame();
+        syncAnalytics();
+      });
+      window.addEventListener('pagehide', () => {
+        leaving = true;
+        removeFrame();
+      });
+      window.addEventListener('pageshow', () => {
+        leaving = false;
+        syncAnalytics();
+      });
+      syncAnalytics();
+    </script>
   </body>
 </html>

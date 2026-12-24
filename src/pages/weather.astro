@@ -6,6 +6,7 @@ import WeatherPanel from '../components/WeatherPanel.astro';
 import SourcesSection from '../components/SourcesSection.astro';
 import Icon from '../components/Icon.astro';
 import { attraction } from '../config/site';
+import { niigataForecast, niigataWarnings } from '../lib/jma';
 
 const { fullName, shortName, city, stateProvince } = attraction;
 
@@ -59,11 +60,11 @@ const weatherSources = [
   {
     id: 'forecast',
     label: '予報',
-    title: '各国の気象機関が公開する予報データ',
-    meta: '現在の天気、時間帯ごとの降水確率、7日間の予報',
-    note: '予報は観測と数値予報モデルに基づいて更新され、時間とともに精度が高まります。こまめな再確認を前提にご利用ください。',
-    href: '/season/',
-    linkLabel: '月別の気候値を見る',
+    title: '気象庁 天気予報（新潟県）',
+    meta: '天気、降水確率、風と波の予報',
+    note: '新潟市周辺は「下越」を確認してください。',
+    href: niigataForecast,
+    linkLabel: '気象庁の天気予報を見る',
   },
   {
     id: 'warning',
@@ -71,21 +72,21 @@ const weatherSources = [
     title: '気象庁 警報・注意報（新潟県）',
     meta: '大雨、暴風、波浪、大雪などの発表状況',
     note: '荒天時は最優先で確認する情報です。発表状況により旅程を変更してください。',
-    href: 'https://www.jma.go.jp/bosai/#area_type=offices&area_code=150000',
+    href: niigataWarnings,
     linkLabel: '警報・注意報を見る',
   },
 ];
 ---
 
 <BaseLayout
-  title="天気・海況｜現在の気温と7日間の予報"
-  description={`${stateProvince}${city}・${shortName}周辺の現在の天気と7日間の予報、傘・服装・海況の判断、荒天時に変わる交通と船の情報をまとめました。${fullName}を訪れる前の確認にご利用ください。`}
+  title="天気・海況｜新潟の公式予報と荒天時の注意点"
+  description={`${stateProvince}${city}・${shortName}周辺の天気予報と警報への公式リンク、傘・服装・海況の判断、荒天時に変わる交通と船の情報をまとめました。${fullName}を訪れる前の確認にご利用ください。`}
   ogImageAlt={`${city}の街と信濃川の景色`}
 >
   <PageHero
     eyebrow="WEATHER & SEA STATE"
     title="天気と海況を、出発前に。"
-    lead={`${fullName}がある港は、数字だけでは分からない顔を持っています。気温や降水確率に加えて、風と波、日の出と日の入りまで見ておくと、当日の動き方が決まります。`}
+    lead={`${fullName}を訪れる前に、気象庁の予報で新潟市周辺の雨、風、波の見通しを確認してください。港での過ごし方や荒天時の交通の注意点もまとめました。`}
     image="/images/niigata-city-night.webp"
     imageAlt={`${city}の市街と信濃川の景色 — ${fullName}（${shortName}）のある港町`}
     compact
@@ -93,7 +94,7 @@ const weatherSources = [
 
   <section class="section-space">
     <div class="site-shell">
-      <WeatherPanel variant="full" />
+      <WeatherPanel />
     </div>
   </section>
 
@@ -164,7 +165,7 @@ const weatherSources = [
 
   <SourcesSection
     heading="気象情報の出典"
-    lead={`当サイトは${fullName}（${shortName}）の非公式ガイドです。気候値は公的機関の統計を、予報は気象機関が公開する予報データを用い、判断の目安として整理しています。`}
+    lead={`当サイトは${fullName}（${shortName}）の非公式ガイドです。最新の予報や警報は、以下の気象庁の案内で確認してください。`}
     extra={weatherSources}
   />
 </BaseLayout>

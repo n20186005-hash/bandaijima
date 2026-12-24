@@ -6,22 +6,33 @@ import { siteConfig } from '../config/site';
 ---
 
 <BaseLayout title="プライバシーポリシー" description="みなと日和におけるGoogle Analytics 4、Cookie、取得情報、外部通信、免責事項について説明します。" image="/images/niigata-city-night.webp">
-  <PageHero eyebrow="PRIVACY POLICY" title="訪問データの取り扱い。" lead="当サイトはログイン、会員登録、問い合わせフォームを設けず、閲覧状況の把握にGoogle Analytics 4を利用します。" image="/images/niigata-city-night.webp" imageAlt="朱鷺メッセから見た新潟市の夜景" compact />
+  <PageHero eyebrow="PRIVACY POLICY" title="訪問データの取り扱い。" lead="当サイトはログイン、会員登録、問い合わせフォームを設けず、同意された場合に限りGoogle Analytics 4を利用します。" image="/images/niigata-city-night.webp" imageAlt="朱鷺メッセから見た新潟市の夜景" compact />
   <Breadcrumbs items={[{ label: 'プライバシーポリシー' }]} />
 
   <section class="section-space">
     <article class="site-shell-narrow prose-jp">
       <h2>1. 取得する情報</h2>
-      <p>当サイトでは、ページ閲覧数、参照元、端末種別、おおよその地域、サイト内での操作など、個人を直接特定しない利用状況を取得する場合があります。氏名、メールアドレス、電話番号、決済情報を入力する機能はありません。</p>
+      <p>アクセス解析に同意された場合、ページ閲覧数、参照元、端末種別、おおよその地域、サイト内での操作などの利用状況を取得する場合があります。氏名、メールアドレス、電話番号、決済情報を入力する機能はありません。</p>
 
       <h2>2. Google Analytics 4</h2>
-      <p>サイト改善と利用状況の把握のため、Google Analytics 4を使用します。Googleのタグが読み込まれる際、Cookieその他の識別技術が利用される場合があります。測定IDは <strong>{siteConfig.gaId}</strong> です。</p>
+      <p>サイト改善と利用状況の把握のため、許可を選んだ場合に限り、当サイト内のアクセス解析専用フレームでGoogle Analytics 4を読み込みます。初期状態では解析用の通信は行いません。解析時にCookieその他の識別技術が利用される場合があります。測定IDは <strong>{siteConfig.gaId}</strong> です。</p>
+      <div id="analytics-settings" class="mt-5 border border-line bg-paper-deep/[.35] p-5">
+        <h3>アクセス解析の設定</h3>
+        <p>ここでいつでも同意を変更できます。「許可しない」を選ぶと、同じブラウザで開いている当サイトのタブでも解析を停止します。</p>
+        <div id="analytics-settings-controls" hidden>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="button-primary focus-visible:outline-2 focus-visible:outline-offset-2" data-analytics-choice="granted">アクセス解析を許可する</button>
+            <button type="button" class="button-quiet focus-visible:outline-2 focus-visible:outline-offset-2" data-analytics-choice="denied">アクセス解析を許可しない</button>
+          </div>
+        </div>
+        <p id="analytics-settings-status" role="status">アクセス解析は停止しています。</p>
+      </div>
 
       <h2>3. Cookie</h2>
-      <p>ブラウザ設定によりCookieを拒否または削除できます。Cookieを無効にしても主要な案内ページは閲覧できますが、アクセス解析の精度が変わる場合があります。</p>
+      <p>解析の選択はこのブラウザのローカルストレージに保存します。解析を停止した後も、以前に作成されたCookieは有効期限まで残る場合があります。ブラウザ設定から削除できます。どちらの設定でも案内ページを閲覧できます。</p>
 
       <h2>4. 外部通信</h2>
-      <p>通常のページ表示では、写真、CSS、JavaScriptをサイト内から配信します。アクセス解析のためGoogle関連ドメインへの通信が発生します。写真クレジットページの原典リンクを利用者が選択した場合は、外部サイトへ移動します。</p>
+      <p>通常のページ表示では、写真、CSS、JavaScriptをサイト内から配信します。解析を許可した場合に限り、アクセス解析のためGoogle関連ドメインに通信します。気象庁の予報や写真の原典、Trip.comの広告リンクなどを選択すると、外部サイトの方針が適用されます。</p>
 
       <h2>5. データベース・アカウント</h2>
       <p>当サイトはデータベース、ログイン、会員管理、投稿機能を使用しません。飲食店絞り込みとモデルコース切替の選択内容は、サーバーへ保存せず、閲覧中のブラウザ内だけで処理します。</p>

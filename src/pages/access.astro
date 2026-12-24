@@ -213,6 +213,18 @@ const transportSourceItems = transportSources.map((source, index) => ({
               <p><span class="font-extrabold text-ink">バリアフリー：</span><span class="text-ink-soft">{route.accessibility}</span></p>
               <p><span class="font-extrabold text-ink">向く人：</span><span class="text-ink-soft">{route.bestFor}</span></p>
             </div>
+
+            {route.id === 'station' && (
+              <div class="mt-6 border-t border-line pt-5">
+                <h4 class="text-base font-extrabold text-ink">東京駅から新潟駅へ新幹線で行く方へ</h4>
+                <p class="body-copy mt-2 text-sm">ピアBandaiは入場無料で、予約なしで自由に見て回れます。新幹線の乗車券をお求めの場合は、外部サイトのTrip.comで空席・料金・購入条件を確認し、購入手続きを行ってください。当サイトでは予約、空席照会、問い合わせの取次ぎ、販売は行いません。</p>
+                <p id="trip-commission" class="mt-3 text-sm leading-6 text-ink-soft">広告・アフィリエイトリンクです。このリンク経由で対象の乗車券を購入すると、当サイトが手数料を受け取る場合があります。</p>
+                <a class="trip-ticket mt-3" href="https://jp.trip.com/trains/japan/route/tokyo-to-niigata/?Allianceid=7974128&amp;SID=300882170&amp;trip_sub1=bandaijima&amp;trip_sub3=D22536229" rel="sponsored" aria-describedby="trip-commission">
+                  Trip.comで東京〜新潟の新幹線を確認
+                  <Icon name="arrow" size={18} class="shrink-0" />
+                </a>
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -292,3 +304,38 @@ const transportSourceItems = transportSources.map((source, index) => ({
   </section>
   <NearbyGuide />
 </BaseLayout>
+
+<style>
+  .trip-ticket {
+    display: inline-flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    background: #123f53;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .trip-ticket:hover {
+    background: #0b2d3e;
+  }
+
+  .trip-ticket:focus-visible {
+    outline: 3px solid #123f53;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .trip-ticket {
+      width: auto;
+      min-width: 280px;
+    }
+  }
+</style>
