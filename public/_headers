@@ -22,5 +22,15 @@
   X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; script-src 'sha256-4RYwOjLM5G6YFcIHzwvT5qoXxAqFz7VskP1QLiUQGyU=' https://www.googletagmanager.com; img-src https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com
 
+/analytics-frame
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; script-src 'sha256-4RYwOjLM5G6YFcIHzwvT5qoXxAqFz7VskP1QLiUQGyU=' https://www.googletagmanager.com; img-src https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com
+
+/analytics-frame/
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; script-src 'sha256-4RYwOjLM5G6YFcIHzwvT5qoXxAqFz7VskP1QLiUQGyU=' https://www.googletagmanager.com; img-src https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com
+
 /site.webmanifest
   Cache-Control: public, max-age=3600
