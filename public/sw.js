@@ -2,6 +2,12 @@
 const VERSION = 'v2';
 const CACHE = `minato-dayori-${VERSION}`;
 const OFFLINE_URL = '/offline/';
+const TRAVEL_MAP_PATHS = new Set([
+  '/niigata-travel-map',
+  '/niigata-travel-map/',
+  '/niigata-travel-map.html',
+  '/niigata-travel-map/index.html',
+]);
 
 const PRECACHE = [
   '/',
@@ -101,6 +107,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/analytics-frame.html') return;
+
+  if (TRAVEL_MAP_PATHS.has(url.pathname)) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' }).catch(() =>
+        new Response('<h1>オフライン</h1><p>通信が回復したら新潟市の観光マップを開き直してください。</p>', {
+          status: 503,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'content-language': 'ja',
+            'cache-control': 'no-store',
+          },
+        })
+      )
+    );
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request));

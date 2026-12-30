@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="760" viewBox="0 0 620 760" role="img" aria-labelledby="title desc">
+  <title id="title">万代島から巡る新潟の5コース</title>
+  <desc id="desc">日本海から新潟島、信濃川、鳥屋野潟、白根の田園までの方角とルートを示す略図。丸の数字は各コースの訪問順。</desc>
+  <defs>
+    <pattern id="water" width="46" height="27" patternUnits="userSpaceOnUse">
+      <path d="M4 17q7-5 14 0t14 0" fill="none" stroke="#6b99a2" stroke-width="1.2" opacity=".45"/>
+    </pattern>
+    <pattern id="fields" width="32" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <path d="M6 4h22v16H6z" fill="none" stroke="#a0a66a" stroke-width="1" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="620" height="760" rx="18" fill="#f6f0df"/>
+  <path d="M0 0H620V44C512 49 488 100 411 134S312 167 236 211 134 306 0 327Z" fill="#c7e2e7"/>
+  <path d="M0 0H620V44C512 49 488 100 411 134S312 167 236 211 134 306 0 327Z" fill="url(#water)"/>
+  <path d="M0 327C134 306 160 255 236 211S334 168 411 134 512 49 620 44" fill="none" stroke="#d3b879" stroke-width="9"/>
+  <path d="M449 110C428 175 458 228 400 312S275 400 236 468 213 536 161 576 144 668 105 722 81 749 73 760" fill="none" stroke="#a7cdd7" stroke-width="31"/>
+  <path d="M449 110C428 175 458 228 400 312S275 400 236 468 213 536 161 576 144 668 105 722 81 749 73 760" fill="none" stroke="#e0eef0" stroke-width="2" opacity=".75"/>
+  <path d="M369 558c21-28 55-44 83-37s51 7 93-12c12-5 30-2 26 9s-28 23-47 29c-27 10-49 6-68 15s-37 29-63 26c-15-2-29-16-24-30Z" fill="#bbdfe4" stroke="#89b5bc" stroke-width="2"/>
+  <path d="M0 507Q122 497 214 568l23 192H0Z" fill="url(#fields)"/>
+  <path d="M253 603q97 10 194-15t173-12v184H288Z" fill="url(#fields)" opacity=".48"/>
+  <g fill="#174654" font-family="sans-serif" font-weight="700" font-size="20">
+    <text x="34" y="50" font-size="26">新潟｜5つの旅路</text>
+    <text x="69" y="189" font-size="25">日本海</text>
+    <text x="182" y="338">新潟島</text>
+    <text x="255" y="456" transform="rotate(-33 255 456)">信濃川</text>
+    <text x="392" y="567">鳥屋野潟</text>
+    <text x="154" y="687">白根の田園</text>
+  </g>
+  <g transform="translate(572 92)" fill="#174654" stroke="#174654">
+    <text x="0" y="-7" text-anchor="middle" stroke="none" font-family="sans-serif" font-weight="700" font-size="15">北</text>
+    <path d="M0 0l-7 18L0 14l7 4Z" stroke-linejoin="round"/>
+    <path d="M0 13v20" stroke-width="1.5"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M272 275Q298 244 323 235T364 208" stroke="#92451e" stroke-dasharray="6 7"/>
+    <path d="M389 604Q460 630 484 590T517 580" stroke="#246047" stroke-dasharray="11 7"/>
+    <path d="M98 277Q168 227 218 209Q306 178 405 146" stroke="#18578b" stroke-dasharray="3 8"/>
+    <path d="M168 278Q223 282 262 322Q309 369 376 402" stroke="#783a72" stroke-dasharray="12 6 3 6"/>
+    <path d="M109 540Q115 586 115 617T93 682" stroke="#72530c" stroke-dasharray="18 8"/>
+  </g>
+  <g fill="#92451e" stroke="#fff7e8" stroke-width="2">
+    <circle cx="272" cy="275" r="12"/><circle cx="323" cy="235" r="12"/><circle cx="364" cy="208" r="12"/>
+  </g>
+  <g fill="#246047" stroke="#fff7e8" stroke-width="2">
+    <circle cx="389" cy="604" r="12"/><circle cx="484" cy="590" r="12"/><circle cx="517" cy="580" r="12"/>
+  </g>
+  <g fill="#18578b" stroke="#fff7e8" stroke-width="2">
+    <circle cx="98" cy="277" r="12"/><circle cx="218" cy="209" r="12"/><circle cx="405" cy="146" r="12"/>
+  </g>
+  <g fill="#783a72" stroke="#fff7e8" stroke-width="2">
+    <circle cx="168" cy="278" r="12"/><circle cx="262" cy="322" r="12"/><circle cx="376" cy="402" r="12"/>
+  </g>
+  <g fill="#72530c" stroke="#fff7e8" stroke-width="2">
+    <circle cx="109" cy="540" r="12"/><circle cx="115" cy="617" r="12"/><circle cx="93" cy="682" r="12"/>
+  </g>
+  <g fill="#fff" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="272" y="280">1</text><text x="323" y="240">2</text><text x="364" y="213">3</text>
+    <text x="389" y="609">1</text><text x="484" y="595">2</text><text x="517" y="585">3</text>
+    <text x="98" y="282">1</text><text x="218" y="214">2</text><text x="405" y="151">3</text>
+    <text x="168" y="283">1</text><text x="262" y="327">2</text><text x="376" y="407">3</text>
+    <text x="109" y="545">1</text><text x="115" y="622">2</text><text x="93" y="687">3</text>
+  </g>
+  <g fill="#173038" stroke="#f6f0df" stroke-width="2">
+    <circle cx="447" cy="319" r="6"/><circle cx="440" cy="454" r="6"/>
+  </g>
+  <g font-family="sans-serif" font-size="18" fill="#173038" paint-order="stroke" stroke="#f6f0df" stroke-width="4" stroke-linejoin="round">
+    <text x="459" y="324" font-weight="700">ピアBandai</text>
+    <text x="453" y="460" font-weight="700">新潟駅</text>
+    <text x="65" y="309">関屋浜</text>
+    <text x="157" y="185">日和山浜</text>
+    <text x="357" y="121">入船</text>
+    <text x="282" y="280">西大畑</text>
+    <text x="336" y="253">下町</text>
+    <text x="145" y="254">水族館</text>
+    <text x="225" y="364">古町</text>
+    <text x="372" y="431">万代</text>
+    <text x="353" y="635">女池</text>
+    <text x="484" y="625">清五郎</text>
+    <text x="84" y="514">山田</text>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#174654">
+    <text x="297" y="709">番号は各コースの立ち寄り順</text>
+    <text x="297" y="733">道路や距離を省略した略図</text>
+  </g>
+</svg>
