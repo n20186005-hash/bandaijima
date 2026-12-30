@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { nearbyHref, nearbyPlaces } from '../data/nearby';
+
+const title = '新潟市の観光マップ｜万代島から巡る5つのモデルコース';
+const description = '新潟・万代島から港町の歴史、鳥屋野潟、日本海、親子の屋内施設、白根の農園へ。5コースの地図と所要時間、乗り継ぎ、予約の目安を見て旅の予定を決めましょう。';
+
+type Stop = ({ slug: string; name?: never } | { name: string; slug?: never }) & {
+  timing: string;
+  transfer: string;
+  visit: string;
+  source: string;
+};
+
+interface Route {
+  id: string;
+  name: string;
+  duration: string;
+  mode: string;
+  area: string;
+  lead: string;
+  stops: Stop[];
+  advice: string;
+  booking: string;
+}
+
+const routes = [
+  {
+    id: 'history',
+    name: '人文｜北前船の港町を歩く',
+    duration: '約2時間半〜3時間半',
+    mode: '徒歩中心',
+    area: '西大畑 → 下町（しもまち）',
+    lead: '庭園を構えた豪商の別邸から、商家の表通りと船乗りが祈った神社へ。西大畑から下町へ歩く午前のコースです。',
+    stops: [
+      { slug: 'saito-villa', timing: '午前・45〜60分', transfer: '新潟駅から路線バスと徒歩で20〜30分目安', visit: '有料。通常の個人見学は当日受付。庭と座敷を見比べ、休館日を先に確認。', source: 'https://saitouke.jp/shisetsu/fee/' },
+      { slug: 'ozawa-residence', timing: '昼前・35〜50分', transfer: '徒歩15〜25分目安', visit: '有料。店と住まいを兼ねた建物を見学。両邸宅は月曜休館が基本なので、祝日の振替も確認。', source: 'https://www.nchm.jp/ozawake/?page_id=35' },
+      { slug: 'minato-inari', timing: '日中・15〜25分', transfer: '徒歩5〜10分目安', visit: '境内の参拝は予約不要。回る狛犬や船乗りの信仰に触れ、祈祷・授与所は神社の案内を参照。', source: 'https://komainu-minatoinari.com/about' },
+    ],
+    advice: '見学日は両邸宅の開館を先に確認。閉館日なら萬代橋と万代テラスの屋外散歩に切り替えます。終了後は下町から路線バスかタクシーで駅へ。',
+    booking: '個人見学は当日券で回れます。団体で案内を希望する場合は施設へ先に問い合わせてください。',
+  },
+  {
+    id: 'nature',
+    name: '生態｜鳥屋野潟と清五郎の緑',
+    duration: '約3時間半〜4時間半',
+    mode: '路線バス＋区間タクシー',
+    area: '女池 → 清五郎',
+    lead: '潟の水鳥を静かに見た後、庭園の水辺と季節の花を巡ります。双眼鏡を持ち、観察は明るい午前から。',
+    stops: [
+      { slug: 'toyanogata-meike', timing: '朝〜午前・45〜60分', transfer: '新潟駅から「野球場・科学館前」までバス約15分、下車後徒歩約8分（待ち時間別）', visit: '公園散策は無料・予約不要。行き先を「女池地区」に合わせ、園路から水鳥を観察します。', source: 'https://www.toyanogata-park.com/access/' },
+      { slug: 'tenjuen', timing: '午前〜昼・35〜50分', transfer: '女池地区からタクシー10〜20分目安', visit: '庭園見学は無料。第2・第4月曜を基本とする休園日や貸室利用条件は市の案内を確認。', source: 'https://www.city.niigata.lg.jp/chuo/shisetsu/yoka/leisure/tenjuen.html' },
+      { slug: 'ikutopia-shokuka', timing: '昼〜午後・45〜75分', transfer: '徒歩15〜25分目安。歩きづらい天候なら短距離タクシー', visit: '花壇の開園日とイベント料金は開催日・区画で確認。花が少ない日は直売所を中心に。', source: 'https://www.ikutopia.com/facilities/garden/' },
+    ],
+    advice: '鳥屋野潟公園には女池と鐘木の入口があり、最初の目的地は女池側です。清五郎で帰りのバス時刻を先に確認し、接続に余裕を残します。',
+    booking: '散策が中心なら予約不要です。いくとぴあ食花で体験や夜間イベントを加える場合は施設の開催案内から申し込みます。',
+  },
+  {
+    id: 'coast',
+    name: '海辺｜日本海の浜から信濃川河口へ',
+    duration: '約3〜4時間',
+    mode: 'タクシー＋徒歩',
+    area: '関屋 → 日和山浜 → 入船',
+    lead: '日本海の浜を西から東へ。海水浴の時間を組まず、浜の景色と港に入る船を楽しむ半日です。',
+    stops: [
+      { slug: 'sekiyahama-beach', timing: '風が弱い時間帯・25〜40分', transfer: '新潟駅からタクシー15〜25分目安。「松波町3丁目」から歩くこともできます', visit: '浜の散策は予約不要。海の家と遊泳の期間は季節限定で、開設日を観光案内で確認。', source: 'https://www.nvcb.or.jp/spot/detail_1276.html' },
+      { slug: 'hiyoriyama-beach', timing: '日中・25〜40分', transfer: 'タクシー10〜20分目安', visit: '浜の散策は予約不要。帰りの足を確保できる場合は夕日も候補。風や波が強い日は浜へ下りず、次の屋内展望を優先します。', source: 'https://www.nvcb.or.jp/spot/detail_1275.html' },
+      { slug: 'irifune-minato-tower', timing: '閉館前の明るい時間・25〜40分', transfer: '市街地側の道路と入口を使い、徒歩15〜25分目安', visit: '展望室の通常見学は予約不要。県の案内に従ってまち側から入館。海側の入口、大階段、屋外テラスの制限に注意。', source: 'https://www.pref.niigata.lg.jp/site/niigata-kouwan/tower20260330.html' },
+    ],
+    advice: '冬の強風や高波の日は海辺を外して、万代島の朱鷺メッセ展望室や市場を選びます。入船で駅へ戻るタクシーを手配する時間も見込んでください。',
+    booking: '3地点の散策・通常見学に事前購入は不要です。遊泳する別プランは、その年の開設日と監視時間を確認して決めます。',
+  },
+  {
+    id: 'family',
+    name: '親子｜水族館からマンガの街へ',
+    duration: '約4時間半〜6時間',
+    mode: 'バスまたはタクシー＋徒歩',
+    area: '西船見町 → 古町 → 万代シテイ',
+    lead: '午前は魚を見上げ、昼食と休憩を挟んで午後はマンガとアニメへ。雨の日にも組み替えやすいコースです。',
+    stops: [
+      { slug: 'marinepia-nihonkai', timing: '午前・90〜120分', transfer: '新潟駅からバスと徒歩で25〜40分目安（待ち時間別）', visit: '有料。当日券のほか公式が案内する購入方法を確認。ショーを見たい場合は入館前に当日の時刻表を確認。', source: 'https://www.marinepia.or.jp/info/' },
+      { slug: 'manga-house', timing: '昼過ぎ・30〜50分', transfer: '古町までタクシー10〜15分目安', visit: '入館無料。開館時間と体験の受付方法を確認。昼食やトイレ休憩は古町で取ると次が楽です。', source: 'https://house.nmam.jp/guide/' },
+      { slug: 'manga-anime-museum', timing: '午後・45〜70分', transfer: '萬代橋を経由し徒歩20〜30分目安。雨天時は路線バスかタクシー', visit: '常設展は有料。企画展は料金や入場条件が異なるため、目的の展示の案内を確認してから出発。', source: 'https://museum.nmam.jp/guide/' },
+    ],
+    advice: '幼児連れや午後に新幹線へ乗る日は、水族館と万代シテイの2館に短縮。年末年始は各館の休館と観光循環バスの運休を別々に確認します。',
+    booking: '購入するなら水族館の公式案内を参照。企画展の日付指定や整理券は、対象展示だけを確認します。',
+  },
+  {
+    id: 'countryside',
+    name: '里山・田園｜白根の果樹園と農業体験',
+    duration: '約5〜6時間（新潟駅往復）',
+    mode: '車推奨',
+    area: '西区山田 → 南区白根方面',
+    lead: '信濃川・中ノ口川の流域へ。地元の食を見たあと、果樹園と農業公園で収穫する側の仕事に触れます。',
+    stops: [
+      { name: '新潟ふるさと村', timing: '午前・45〜75分', transfer: '新潟駅から車25〜35分目安', visit: '館内の通常観覧は入場無料。市場と展示を見て、昼食候補や持ち帰りやすい特産品を選びます。', source: 'https://furusatomura.pref.niigata.jp/' },
+      { name: '白根グレープガーデン', timing: '昼前〜午後早め・45〜75分', transfer: 'ふるさと村から車約10分（園の案内）', visit: '果物狩りは有料で、品目・受付条件は時期次第。収穫量や冬季休園を確認し、当日受け付ける体験かを先に確認。', source: 'https://kudamonogari.com/' },
+      { name: '新潟市アグリパーク', timing: '午後・60〜90分', transfer: '果樹園から車約5分（園の案内）。帰りは新潟駅南口まで車約30分（施設の案内）', visit: '収穫・調理・動物の体験は開催日、料金、定員が別々。事前予約制の回は先に枠を確保。', source: 'https://niigata-aguri.com/' },
+    ],
+    advice: '果樹園で収穫できない日は、開園日に農業体験を先に確保し、ふるさと村の展示・食事を長めに。体験が両方休みなら、別日に振り替えると楽しめます。',
+    booking: '体験の空きから訪問順を決めます。アグリパークの予約枠次第では、農園より先に訪れて帰路でふるさと村に寄れます。',
+  },
+] satisfies Route[];
+
+const routeGuides = routes.map((route) => ({
+  ...route,
+  stops: route.stops.map((stop) => {
+    if (!stop.slug) return { ...stop, href: stop.source };
+    const place = nearbyPlaces.find((entry) => entry.slug === stop.slug);
+    if (!place) throw new Error(`Unknown Niigata route stop: ${stop.slug}`);
+    return { ...stop, name: place.name, href: nearbyHref(place) };
+  }),
+}));
+
+const routeStopStarts = routeGuides.map((_, index) =>
+  1 + routeGuides.slice(0, index).reduce((count, route) => count + route.stops.length, 0),
+);
+
+const faqs = [
+  { question: 'ピアBandaiの前後に半日だけ歩くなら、どのコースが向いていますか？', answer: '午前なら人文コースが組みやすく、昼に市場へ合流できます。午後の屋内中心なら親子コースを2館に短縮。市場だけに1〜2時間使う場合は、既存の滞在時間別コースが便利です。' },
+  { question: '車がなくても回れますか？', answer: '人文と親子は公共交通と徒歩で回れます。鳥屋野潟は女池から清五郎への横移動、海辺は浜間の移動にタクシーを使うと時間を読みやすくなります。白根の3地点を同日に回るなら車が便利です。' },
+  { question: '雨や雪の日は、どこへ行くのがよいですか？', answer: '開館日に水族館とマンガ・アニメ施設を組み合わせるか、市場で食事をして朱鷺メッセの屋内展望室へ。強風や高波の日は浜を外し、積雪時はバス時刻と足元の状態を確認してください。' },
+  { question: '先に予約した方がよい場所はありますか？', answer: '白根の果物狩りやアグリパークの定員制体験は、公式の受付方法と空きを最初に確認してください。マンガ・アニメ情報館の企画展は展示ごとの案内を参照。公園の散策と通常の境内参拝は予約不要です。' },
+];
+---
+<BaseLayout {title} {description} image="/images/bandai-bridge.webp" ogImageAlt="新潟市の信濃川に架かる萬代橋">
+  <header class="site-shell pb-5 pt-12 md:pt-20">
+    <h1 class="section-title">新潟市の観光マップ<br />万代島から巡る5つのモデルコース</h1>
+    <p class="body-copy mt-5 max-w-3xl">ピアBandaiを旅の目印に、港町の歴史、潟の自然、日本海の浜、親子で楽しむ屋内施設、白根の農園から一つ選びましょう。地図で方角をつかみ、表記した移動手段と滞在時間を見れば、市場での食事や新潟駅に戻る時刻を決めやすくなります。</p>
+  </header>
+  <Breadcrumbs items={[{ label: '周辺観光', href: '/nearby/' }, { label: '新潟市の観光マップ' }]} />
+
+  <section class="site-shell pb-12 pt-6 md:pb-16" aria-labelledby="map-heading">
+    <h2 class="font-serif text-2xl font-semibold" id="map-heading">地図とコースを選ぶ</h2>
+    <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_.8fr] lg:items-start">
+      <figure class="paper-panel overflow-hidden">
+        <picture>
+          <source media="(max-width: 767px)" srcset="/images/niigata-route-map-mobile.svg" width="264" height="348" />
+          <img class="w-full" src="/images/niigata-route-map.svg" width="620" height="760" alt="新潟市の5コースの概略図。中央にピアBandaiと新潟駅、北西に日本海、南に鳥屋野潟、南西に白根の田園。コース名は続く凡例、立ち寄り順は各コースに掲載。" />
+        </picture>
+        <figcaption class="body-copy p-4 text-sm">方角と立ち寄り順の目安です。実際の道路、入口、所要時間は各施設の案内で確認してください。<span class="map-mobile-labels"> 地図の1〜15は下の立ち寄り先の番号です。</span></figcaption>
+      </figure>
+      <nav aria-label="地図の凡例とコースへの移動">
+        <ul class="grid gap-2">
+          {routeGuides.map((route, index) => (
+            <li class="min-w-0" data-route={route.id}>
+              <a class="route-jump paper-panel flex min-h-12 items-center gap-3 px-4 py-3" href={`#${route.id}`}>
+                <span class="route-number">{index + 1}</span>
+                <span class="min-w-0"><strong class="block">{route.name}</strong><span class="body-copy block text-sm">{route.duration} · {route.mode}</span></span>
+              </a>
+              <ol class="map-mobile-labels map-stop-index paper-panel mt-1 grid gap-1 py-2 pe-4" start={routeStopStarts[index]}>
+                {route.stops.map((stop) => <li>{stop.name}</li>)}
+              </ol>
+            </li>
+          ))}
+        </ul>
+        <p class="body-copy mt-4 text-sm">所要は下見の目安です。交通・入館待ちと休憩の時間を見込み、混雑日や雪の日はさらに余裕を取ってください。</p>
+      </nav>
+    </div>
+  </section>
+
+  {routeGuides.map((route, index) => (
+    <section id={route.id} class="border-t border-line py-9 md:py-12" aria-labelledby={`${route.id}-heading`} data-route={route.id}>
+      <div class="site-shell">
+        <h2 class="flex items-start gap-3 font-serif text-2xl font-semibold md:text-3xl" id={`${route.id}-heading`}><span class="route-number">{index + 1}</span>{route.name}</h2>
+        <p class="mt-3 font-semibold">{route.area} · {route.duration} · {route.mode}</p>
+        <p class="body-copy mt-3 max-w-3xl">{route.lead}</p>
+        <ol class="mt-6 grid gap-4 md:grid-cols-3">
+          {route.stops.map((stop, stopIndex) => (
+            <li class="paper-panel min-w-0 p-5">
+              <h3 class="text-lg font-semibold"><a class="inline-flex min-h-12 items-center gap-2 underline decoration-line underline-offset-4 hover:text-vermilion" href={stop.href}><span class="route-number">{stopIndex + 1}</span>{stop.name}</a></h3>
+              <p class="mt-2 text-sm font-bold">{stop.timing}</p>
+              <p class="body-copy mt-2 text-sm"><strong>移動</strong>　{stop.transfer}</p>
+              <p class="body-copy mt-2 text-sm"><strong>見学</strong>　{stop.visit}</p>
+              {stop.href !== stop.source && <a class="mt-1 inline-flex min-h-12 items-center text-sm underline underline-offset-4" href={stop.source}>施設・行政の案内</a>}
+            </li>
+          ))}
+        </ol>
+        <div class="mt-5 grid gap-3 md:grid-cols-2">
+          <p class="body-copy"><strong>当日の回り方</strong>　{route.advice}</p>
+          <p class="body-copy"><strong>チケットと予約</strong>　{route.booking}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="border-t border-line bg-harbor-light py-10 md:py-14" aria-labelledby="travel-tips">
+    <div class="site-shell">
+      <h2 class="font-serif text-2xl font-semibold" id="travel-tips">出発前に確認すること</h2>
+      <ul class="body-copy mt-5 grid gap-3 lg:grid-cols-2">
+        <li><strong>天候と混雑</strong>　市場は週末の昼を外すと動きやすくなります。海辺へ出る朝は<a class="underline" href="/weather/">風・雨と海況</a>、冬は屋内施設の休館も確認。</li>
+        <li><strong>交通と支払い</strong>　観光循環バスと路線バスの時刻は別々に確認し、農園や小さな売店用に少額の現金も用意。地図と帰りの時刻は保存しておくと便利です。</li>
+        <li><strong>旅行書類</strong>　海外から訪れる人は、旅券と必要な入国書類を出発前に確認し、予約控えと保険の連絡先をオフラインでも見られるようにします。</li>
+        <li><strong>現地での行動</strong>　参拝や撮影は掲示に従い、海岸の立入制限を守ってください。日本の緊急時は警察110、救急・消防119です。</li>
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a class="button-quiet min-h-12 w-full sm:w-auto" href="/access/">新潟駅・新幹線のアクセス <Icon name="arrow" size={16} /></a>
+        <a class="button-quiet min-h-12 w-full sm:w-auto" href="/course/">市場の滞在時間別モデルコース <Icon name="arrow" size={16} /></a>
+        <a class="button-quiet min-h-12 w-full sm:w-auto" href="https://www.city.niigata.lg.jp/kanko/kanko/kankobus/kankobusnitsuite.html">新潟市の観光循環バス <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="body-copy mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <li><a class="underline" href="https://www.city.niigata.lg.jp/miryoku/sukima_time/1day/toyanogata.html">新潟市の鳥屋野潟コース</a></li>
+        <li><a class="underline" href="https://www.nvcb.or.jp/feature/23056">新潟市の海水浴場ガイド</a></li>
+        <li><a class="underline" href="https://www.city.niigata.lg.jp/miryoku/sukima_time/4hour_6hour/syukakutaiken.html">新潟市の収穫体験コース</a></li>
+        <li><a class="underline" href="https://www.jnto.go.jp/emergency/eng/mi_guide.html">JNTOの緊急連絡案内</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="site-shell py-10 md:py-14" aria-labelledby="route-faq">
+    <h2 class="font-serif text-2xl font-semibold" id="route-faq">新潟観光マップのよくある質問</h2>
+    <dl class="mt-5 grid gap-4 md:grid-cols-2">
+      {faqs.map(({ question, answer }) => (
+        <div class="paper-panel p-5">
+          <dt class="font-bold">{question}</dt>
+          <dd class="body-copy mt-2">{answer}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  [data-route="history"] { --route-color: #92451e; }
+  [data-route="nature"] { --route-color: #246047; }
+  [data-route="coast"] { --route-color: #18578b; }
+  [data-route="family"] { --route-color: #783a72; }
+  [data-route="countryside"] { --route-color: #72530c; }
+
+  .route-number {
+    display: inline-grid;
+    flex: none;
+    width: 1.65em;
+    height: 1.65em;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--route-color);
+    color: white;
+    font: 700 .9rem/1 var(--font-sans);
+  }
+
+  .map-stop-index {
+    list-style-type: decimal;
+    padding-inline-start: 2rem;
+    font-size: max(.875rem, 14px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .map-stop-index li::marker {
+    color: var(--route-color);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 768px) {
+    .map-mobile-labels {
+      display: none;
+    }
+  }
+
+  .route-jump:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+</style>

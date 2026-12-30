@@ -32,6 +32,9 @@ const schema = {
     lead="市場の食事に、信濃川の散歩や港町の建築を一つ足してみませんか。出発地や使える時間に合わせて、次の立ち寄り先を選べます。"
     image="/images/bandai-bridge.webp" imageAlt="信濃川に架かる萬代橋" compact />
   <Breadcrumbs items={[{ label: '周辺観光' }]} />
+  <div class="site-shell pt-8">
+    <a href="/niigata-travel-map/" class="button-primary min-h-12 w-full sm:w-auto">新潟観光マップで5つのコースを見る <Icon name="arrow" size={17} /></a>
+  </div>
   <nav class="site-shell flex flex-wrap gap-3 py-8" aria-label="エリア別に探す">
     {areas.map((area, index) => <a class="button-quiet" href={`#area-${index + 1}`}>{area}</a>)}
   </nav>
